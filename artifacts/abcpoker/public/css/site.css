@@ -78,6 +78,7 @@ input,textarea{font-weight:400;width:100%;min-height:50px;padding:10px 14px;bord
 .chip::after{content:attr(data-n);width:70%;height:70%;border-radius:50%;background:var(--k);color:#fff;border:2px solid #fff;display:grid;place-items:center;font:700 calc(var(--w,48px)*.36)/1 "Zilla Slab",Georgia,serif}
 .chip.p2{--k:#c8202f}.chip.p3{--k:#1d1d22}.chip.off{background:none;box-shadow:none;border:2px dashed var(--soft)}
 .chip.off::after{background:none;color:var(--soft);border:0}
+.chip::after,.chip svg{grid-area:1/1}.chip svg{position:relative;z-index:1;width:46%;height:46%;color:#fff}.chip.off svg{width:54%;height:54%;color:var(--soft);opacity:.65}
 .badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:22px 12px;margin-top:18px}
 .badges div{display:grid;justify-items:center;text-align:center;gap:8px;line-height:1.2;align-content:start;font-size:16px}.badges .chip{--w:74px}
 .earned{display:grid;justify-items:center;text-align:center;gap:14px}.earned .chip{--w:min(44vw,180px)}

@@ -6,7 +6,11 @@ const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt() + ';')
 const SUIT = { s: ['♠', 'spades'], h: ['♥', 'hearts'], d: ['♦', 'diamonds'], c: ['♣', 'clubs'] };
 const card = (c, hot = []) => { const r = c[0] === 'T' ? '10' : c[0]; return `<div class="c ${'hd'.includes(c[1]) ? 'r' : ''} ${hot.includes(c) ? 'hot' : ''}" role="img" aria-label="${r} of ${SUIT[c[1]][1]}"><span>${r}</span><span>${SUIT[c[1]][0]}</span></div>`; };
 const cards = s => `<div class="row">${sp(s).map(c => card(c)).join('')}</div>`;
-const chip = (c, on) => `<span class="chip p${c.ph || c.n} ${on ? '' : 'off'}" data-n="${c.badge && c.ph ? CLASSES.filter(x => x.ph === c.ph).indexOf(c) + 1 : '★'}"></span>`;
+const chip = (c, on) => {
+  const art = c.ph && BADGE_ART[c.id]; // classes get a picture; phase badges keep the star
+  const n = art ? '' : c.ph ? CLASSES.filter(x => x.ph === c.ph).indexOf(c) + 1 : '★';
+  return `<span class="chip p${c.ph || c.n} ${on ? '' : 'off'}" data-n="${n}">${art ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${art}</svg>` : ''}</span>`;
+};
 
 // ---------- accounts and progress ----------
 const fresh = () => ({ passed: {}, stories: {}, tests: [], x: {} });

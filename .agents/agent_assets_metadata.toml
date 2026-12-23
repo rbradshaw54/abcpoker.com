@@ -14,3 +14,17 @@ mtime_ms = 1798061356050
 storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:a68bae2b-b87b-4904-b9e9-29c95af5b919/bbc4f26b-96f4-44c0-902a-bf3164cb3806/d94f3648-3ef4-43da-95de-86d9befd34ce"
 storage_version_token = "1798061361107861"
 content_type = "application/pdf"
+
+[[outputs]]
+id = "AvgAINmhecnepfG8jX9pO"
+uri = "file://documents/abcPoker_badges.jpg"
+type = "image"
+title = "abcPoker class badges"
+description = "All 25 earned chips with their pictures, plus a sample of unearned ones underneath."
+logical_id = "04d78f19-d1b4-4d9a-9d84-25197cd9f4bf"
+content_hash = "sha256:83262b3d66157ab61880157e7f4acb294e761aa7f0fe3bb6338ae171027a97a9"
+size = 100509
+mtime_ms = 1798062374595
+storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:a68bae2b-b87b-4904-b9e9-29c95af5b919/04d78f19-d1b4-4d9a-9d84-25197cd9f4bf/d5bfeb7b-ec3a-43a8-9f0b-a5b0f36db139"
+storage_version_token = "1798062375228157"
+content_type = "image/jpeg"
