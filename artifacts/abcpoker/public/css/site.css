@@ -183,3 +183,6 @@ form.wide{max-width:680px}select{font:inherit;color:inherit;font-weight:400;widt
 .rep{display:block;font-size:15px;margin-top:8px}.repbox{margin-top:12px;max-width:640px}
 /* quick help */
 #help-answer{margin-top:22px}
+/* results tracker */
+.graph{margin:20px 0 0;max-width:640px}.graph svg{width:100%;height:auto;display:block;margin-top:8px}.graph figcaption{font-size:15px;color:var(--soft)}
+.a h3 .ok{color:var(--good)}.a h3 .no{color:var(--bad)}

@@ -35,19 +35,20 @@ async function saveItem(d, id) {
 }
 
 // ---------- what visitors see ----------
-const KIND = { hand: 'New hand', tip: 'Something learned', term: 'New poker term', idea: 'Idea' };
-const headline = x => esc(x.kind === 'hand' ? x.v : x.kind === 'tip' ? x.title : x.kind === 'term' ? x.name : (x.text || x.link || 'Photo').slice(0, 90));
-App.newest = n => items.filter(x => x.live).slice(0, n);
+const KIND = { news: 'WSOP news', hand: 'New hand', tip: 'Something learned', term: 'New poker term', idea: 'Idea' };
+const headline = x => esc(x.kind === 'hand' ? x.v : x.kind === 'tip' || x.kind === 'news' ? x.title : x.kind === 'term' ? x.name : (x.text || x.link || 'Photo').slice(0, 90));
+App.newest = n => items.filter(x => x.live && x.kind !== 'news').slice(0, n);
+App.posted = kind => items.filter(x => x.live && x.kind === kind);
 App.newsRow = x => row(x.kind === 'hand' ? 'quiz-new' : x.kind === 'tip' ? 'new-' + x.id : 'terms', headline(x), `${KIND[x.kind]}, ${day(x.at)}`);
 pages.new = id => {
-  const live = items.filter(x => x.live), x = id && live.find(x => String(x.id) === id);
+  const live = items.filter(x => x.live && x.kind !== 'news'), x = id && live.find(x => String(x.id) === id);
   if (x && x.kind === 'tip') return render(felt(back('new', 'Everything new') + `<h1>${esc(x.title)}</h1><p>${day(x.at)}</p>`) + `<section class="in pad stack">${x.photo ? `<img class="photo" src="${esc(x.photo)}" alt="">` : ''}${esc(x.text).split(/\n\s*\n/).map(p => `<p class="big pre">${p}</p>`).join('')}${/^https?:\/\//i.test(x.link || '') ? `<p><a href="${esc(x.link)}" target="_blank" rel="noopener nofollow">Where this came from</a></p>` : ''}</section>`, x.title);
   render(felt('<h1>New on the site</h1><p class="big">Hands, tips and words we’ve picked up lately.</p>') + `<section class="in pad list">${live.length ? live.map(App.newsRow).join('') : '<p class="big">Nothing new just yet. Try a <a href="#practice">practice game</a>.</p>'}</section>`, 'New on the site');
 };
 
 // ---------- the owner's desk ----------
 let D = { kind: 'hand' }, otab = 'add', editing = 0, photo, said = '';
-const HELP = { hand: 'A hand becomes a question. It shows up under “New from the table,” and in a class if you pick one.', tip: 'A short post in your own words. It goes on the home page under “New on the site.”', term: 'A word or saying you heard. It goes right into the word list.', idea: 'A private place to park something you want to use later: a note, a link or a photo. Nobody else can see it.' };
+const HELP = { hand: 'A hand becomes a question. It shows up under “New from the table,” and in a class if you pick one.', tip: 'A short post in your own words. It goes on the home page under “New on the site.”', news: 'WSOP news in your own words, with a link to where you got it. It goes on the WSOP news page. Don’t paste another site’s text.', term: 'A word or saying you heard. It goes right into the word list.', idea: 'A private place to park something you want to use later: a note, a link or a photo. Nobody else can see it.' };
 pages.owner = async () => {
   if (App.server && !App.user) return render(felt('<h1>Admin page</h1><p class="big">Log in first. Then enter your admin code once.</p><div class="nav"><a class="btn go" href="#signin">Log in</a><a class="btn" href="#signup">Create an account</a></div>'), 'Admin');
   if (App.server && !App.user.owner) return render(felt('<h1>Admin page</h1><p class="big">Enter the admin code. You only have to do this once for each account.</p>') + '<section class="in pad"><form id="fcode"><label>Admin code<input id="oc" type="password" autocomplete="off" required></label><p class="err" role="alert"></p><button class="btn go">Unlock</button></form><p class="soft" style="margin-top:16px">The admin code is the secret named OWNER_CODE in Replit.</p></section>', 'Admin');
@@ -66,9 +67,10 @@ const field = (id, label, rows, max, ph = '', req = '') => `<label>${label}${row
 function drawAdd() {
   const k = D.kind, el = $('obody');
   if (k === 'hand') App.pad([{ k: 'me', n: 2, label: 'My cards', start: D.me }, { k: 'opp', n: 2, label: 'His cards (if shown)', start: D.opp }, { k: 'bd', n: 5, label: 'Board', start: D.bd }], checkCards);
-  el.innerHTML = `${editing ? '' : pills('o-kind', [['hand', 'A hand'], ['tip', 'Something I learned'], ['term', 'A poker term'], ['idea', 'Save for later']], k, 'What are you adding?')}<p class="soft" style="margin:12px 0 18px">${HELP[k]}</p><form id="fx" class="wide">
+  el.innerHTML = `${editing ? '' : pills('o-kind', [['hand', 'A hand'], ['tip', 'Something I learned'], ['term', 'A poker term'], ['news', 'WSOP news'], ['idea', 'Save for later']], k, 'What are you adding?')}<p class="soft" style="margin:12px 0 18px">${HELP[k]}</p><form id="fx" class="wide">
   ${k === 'hand' ? `${App.padHtml()}<div id="xc" class="result" aria-live="polite"></div>${field('x-v', 'What’s the situation?', 2, 300, 'River. The pot is $90. A quiet player bets $70.', 'required')}${field('x-q', 'The question', 0, 300, 'What is the best play?', 'required')}<label>The right answer<input id="x-o0" maxlength="160" value="${esc((D.o || [])[0] || '')}" placeholder="Fold" required></label><label>Wrong answers (one to three)<input id="x-o1" maxlength="160" value="${esc((D.o || [])[1] || '')}" placeholder="Call" required><input id="x-o2" maxlength="160" value="${esc((D.o || [])[2] || '')}" placeholder="Raise" aria-label="Second wrong answer"><input id="x-o3" maxlength="160" value="${esc((D.o || [])[3] || '')}" aria-label="Third wrong answer"></label>${field('x-e', 'Why?', 3, 1200, 'One or two plain sentences.', 'required')}<label>Also add it to a class<select id="x-to"><option value="">No, just “New from the table”</option>${CLASSES.filter(c => c.qs).map(c => `<option value="${c.id}" ${D.to === c.id ? 'selected' : ''}>${c.name}</option>`).join('')}</select></label>` : ''}
   ${k === 'tip' ? `${field('x-title', 'Title', 0, 160, 'The guy who always looks away', 'required')}${field('x-text', 'What did you learn?', 8, 6000, 'Tell it like you’d tell a friend. Leave a blank line between paragraphs.', 'required')}${field('x-link', 'Link, if it came from somewhere', 0, 500, 'https://')}<p class="soft">If you got it from a website, book or video, write it in your own words and add the link. Don’t paste their text, charts or pictures.</p>` : ''}
+  ${k === 'news' ? `${field('x-title', 'Headline', 0, 160, '', 'required')}${field('x-text', 'What happened?', 5, 6000, 'A few plain sentences in your own words.', 'required')}${field('x-link', 'Link to the source', 0, 500, 'https://', 'required')}<label>Date of the news<input id="x-on" type="date" value="${esc(D.on || new Date().toLocaleDateString('en-CA'))}" required></label><label>For an event: its last day (optional)<input id="x-until" type="date" value="${esc(D.until || '')}"></label>` : ''}
   ${k === 'term' ? `${field('x-name', 'The word or saying', 0, 60, 'Nit', 'required')}${field('x-mean', 'What it means, in plain English', 2, 300, 'A player who waits for only the very best hands', 'required')}${field('x-ex', 'How someone would say it', 0, 300, 'If that nit raises, I’m folding.')}${field('x-also', 'Other ways people say it, with commas between', 0, 300, 'nitty, rock')}<label>Group<select id="x-group">${Object.entries(TERM_GROUPS).map(([g, n]) => `<option value="${g}" ${(D.group || 'x') === g ? 'selected' : ''}>${n}</option>`).join('')}</select></label>` : ''}
   ${k === 'idea' ? `${field('x-text', 'Your note', 6, 6000, 'Hand from Tuesday. I had... Ask someone about this.')}${field('x-link', 'Link', 0, 500, 'https://')}` : ''}
   ${k === 'term' ? '' : `<div><b>Photo${k === 'idea' ? '' : ' (optional)'}</b><div class="nav" style="margin-top:6px"><label class="btn file">Choose a photo<input type="file" id="xp" accept="image/*"></label><button type="button" class="btn" data-act="o-nophoto" id="xpn" ${photo || (editing && D.photo && photo !== null) ? '' : 'hidden'}>Take it off</button></div><div id="xpv">${photo || (D.photo && photo !== null) ? `<img class="photo" src="${esc(photo || D.photo)}" alt="Your photo">` : ''}</div>${k === 'idea' ? '' : '<p class="soft">Use only photos you took, and get an okay from anyone whose face shows. The location hidden in the photo is removed automatically.</p>'}</div>`}
@@ -85,7 +87,7 @@ function checkCards() {
   if (me.length === 4 && opp.length === 4) { const w = Poker.equity([me, opp], bd); t += n === 5 ? (w[0] > 99 ? 'You win.' : w[0] < 1 ? 'He wins.' : 'You split the pot.') : `You win about ${Math.round(w[0])}% of the time from here.`; }
   el.innerHTML = t ? `<p><b>Checked for you:</b> ${t}</p>` : '';
 }
-const grab = () => { const v = i => $(i) ? $(i).value.trim() : undefined, d = { kind: D.kind }; for (const f of ['v', 'q', 'e', 'to', 'title', 'text', 'link', 'name', 'mean', 'ex', 'also', 'group']) if (v('x-' + f) != null) d[f] = v('x-' + f); if (D.kind === 'hand') { d.o = [0, 1, 2, 3].map(i => v('x-o' + i)).filter(Boolean); for (const k of ['me', 'opp', 'bd']) d[k] = App.padCards(k); } return d; };
+const grab = () => { const v = i => $(i) ? $(i).value.trim() : undefined, d = { kind: D.kind }; for (const f of ['v', 'q', 'e', 'to', 'title', 'text', 'link', 'name', 'mean', 'ex', 'also', 'group', 'on', 'until']) if (v('x-' + f) != null) d[f] = v('x-' + f); if (D.kind === 'hand') { d.o = [0, 1, 2, 3].map(i => v('x-o' + i)).filter(Boolean); for (const k of ['me', 'opp', 'bd']) d[k] = App.padCards(k); } return d; };
 acts['o-kind'] = v => { D = { kind: v }; photo = undefined; drawAdd(); };
 acts['o-cancel'] = () => { editing = 0; D = { kind: 'hand' }; photo = undefined; otab = 'list'; pages.owner(); top(); };
 acts['o-nophoto'] = () => { photo = null; $('xpv').innerHTML = ''; $('xpn').hidden = true; };
@@ -100,7 +102,7 @@ acts['form-fx'] = async f => {
   const bs = f.querySelectorAll('.btn'); bs.forEach(b => b.disabled = true);
   const bad = await saveItem(d, editing); bs.forEach(b => b.disabled = false);
   if (bad) return err.textContent = bad;
-  said = d.kind === 'idea' ? 'Saved. Only you can see it.' : live ? `It’s on the site. <a href="#${d.kind === 'hand' ? 'quiz-new' : d.kind === 'tip' ? 'new' : 'terms'}">See it</a>` : 'Saved as a draft. Nobody else can see it.';
+  said = d.kind === 'idea' ? 'Saved. Only you can see it.' : live ? `It’s on the site. <a href="#${d.kind === 'hand' ? 'quiz-new' : d.kind === 'tip' ? 'new' : d.kind === 'news' ? 'wsop' : 'terms'}">See it</a>` : 'Saved as a draft. Nobody else can see it.';
   editing = 0; D = { kind: d.kind }; photo = undefined; otab = 'list'; pages.owner(); top();
 };
 document.addEventListener('change', async e => {

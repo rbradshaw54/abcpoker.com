@@ -1,0 +1,12 @@
+// WSOP news that comes with the site. Written in our own words from the source linked on each one.
+// New items can be added on the Admin page (WSOP news). "until" keeps an event under "Coming up."
+globalThis.NEWS_CHECKED = '2026-12-23';
+globalThis.NEWS = [
+  { on: '2026-12-21', title: 'WSOP Paradise 2026 wraps up in the Bahamas', text: 'The series ran December 2 to 17 at Baha Mar, with 20 bracelet events, 10,049 entries and about $148 million in prize pools. Alex Foxen won the $26,000 Super Main Event for $8,000,000 and was named Player of the Year.', link: 'https://www.wsop.com/news/wsop-paradise-pays-nearly-148-m-as-foxen-claims-triple-crown' },
+  { on: '2026-12-18', title: 'WSOP Europe returns to Prague, March 22 to April 5, 2027', text: 'It will be at the Hilton Prague Atrium. The €5,000 Main Event runs March 26 to April 1. The full list of events had not been released when we checked.', link: 'https://www.wsop.com/news/world-series-of-poker-europe-returns-to-prague-in-2027', until: '2027-04-05' },
+  { on: '2026-12-17', title: 'WSOP Circuit: Horseshoe Las Vegas, January 1 to 12, 2027', text: 'The Circuit is a series of smaller stops through the year where winners get a ring. Buy-ins at this one start in the hundreds of dollars.', link: 'https://www.wsop.com/tournaments/wsop-circuit-horseshoe-las-vegas-january-2027/', until: '2027-01-12' },
+  { on: '2026-12-17', title: 'WSOP Circuit: Choctaw in Durant, Oklahoma, from January 6, 2027', text: 'A Circuit stop listed for January 6 to 18.', link: 'https://www.wsop.com/schedule/', until: '2027-01-18' },
+  { on: '2026-12-17', title: 'WSOP Circuit: Thunder Valley in California, January 14 to 25, 2027', text: 'A Circuit stop in Lincoln, California, with events starting at a few hundred dollars.', link: 'https://www.wsop.com/tournaments/wsop-circuit-thunder-valley-january-2027/', until: '2027-01-25' },
+  { on: '2026-10-23', title: 'First WSOP Super Circuit in Punta Cana, January 24 to February 2, 2027', text: 'Hard Rock Punta Cana in the Dominican Republic hosts 18 ring events. The $3,500 Main Event guarantees a $2,000,000 prize pool.', link: 'https://www.wsop.com/news/wsop-super-circuit-latam-wsop-debuts-in-punta-cana', until: '2027-02-02' },
+  { on: '2026-08-05', title: 'Lucas Jumalon, 22, wins the 2026 Main Event', text: 'Jumalon, from Spokane, Washington, beat Lauri Saaskilahti heads-up in Las Vegas to win $10,000,000. Second place paid $6,000,000.', link: 'https://www.wsop.com/news/22-year-old-lucas-jumalon-wins-the-2026-wsop-main-event' },
+];

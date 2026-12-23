@@ -1,6 +1,6 @@
 // abcPoker's tables. The API server also creates them on first start
 // (artifacts/api-server/src/routes/abcpoker.js), so keep the two in step.
-import { boolean, customType, foreignKey, index, integer, jsonb, pgTable, serial, text, timestamp, unique } from "drizzle-orm/pg-core";
+import { boolean, customType, date, numeric, foreignKey, index, integer, jsonb, pgTable, serial, text, timestamp, unique } from "drizzle-orm/pg-core";
 
 const bytea = customType<{ data: Buffer }>({ dataType: () => "bytea" });
 const createdAt = () => timestamp("created_at", { withTimezone: true }).notNull().defaultNow();
@@ -72,3 +72,22 @@ export const reportsTable = pgTable("reports", {
   note: text("note").notNull(),
   status: text("status").notNull().default("open"),
 });
+
+export const resultsTable = pgTable("results", {
+  id: serial("id").primaryKey(),
+  userId: integer("user_id").notNull(),
+  playedOn: date("played_on").notNull(),
+  kind: text("kind").notNull(),
+  place: text("place").notNull().default(""),
+  stakes: text("stakes").notNull().default(""),
+  hours: numeric("hours", { precision: 5, scale: 2 }).notNull().default("0"),
+  buyIn: numeric("buy_in", { precision: 12, scale: 2 }).notNull(),
+  cashOut: numeric("cash_out", { precision: 12, scale: 2 }).notNull(),
+  finish: integer("finish"),
+  entrants: integer("entrants"),
+  note: text("note").notNull().default(""),
+  createdAt: createdAt(),
+}, (t) => [
+  index("results_user").on(t.userId),
+  foreignKey({ name: "results_user_id_fkey", columns: [t.userId], foreignColumns: [usersTable.id] }).onDelete("cascade"),
+]);

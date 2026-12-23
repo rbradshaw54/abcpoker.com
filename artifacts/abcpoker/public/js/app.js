@@ -56,13 +56,13 @@ const phName = p => p.n === 4 ? p.name : `Phase ${p.n}: ${p.name}`;
 // ---------- shared pieces ----------
 function render(html, title) { $('app').innerHTML = html; document.title = title ? `${title} | ${NAME}` : NAME; }
 function top() { scrollTo(0, 0); const h = document.querySelector('main h1'); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } }
-const PRACTICE = ['weak', 'practice', 'chart', 'drill', 'quiz', 'guess', 'odds', 'ahead', 'could', 'flop', 'bluff', 'gear', 'ready', 'watch', 'cards'], MINE = ['game', 'progress', 'notes', 'tonight', 'plan', 'goal', 'badnight'];
+const PRACTICE = ['weak', 'practice', 'chart', 'drill', 'quiz', 'guess', 'odds', 'ahead', 'could', 'flop', 'bluff', 'gear', 'ready', 'watch', 'cards'], MINE = ['results', 'game', 'progress', 'notes', 'tonight', 'plan', 'goal', 'badnight'];
 const isAdmin = () => !!(user && user.owner), LOGOUT = '<button type="button" id="navout">Log out</button>', ADMIN_PAGES = ['admin', 'owner', 'review', 'about', 'reset'];
 function nav() {
   const h = location.hash.slice(1) || 'home', on = (...k) => k.some(x => h === x || h.startsWith(x + '-')) ? 'aria-current="page"' : '';
   // The admin account gets the admin tools only. Members get the learning menu.
   if (isAdmin() || (user && user.mustChange)) return void ($('nav').innerHTML = LOGOUT);
-  $('nav').innerHTML = `<a href="#classes" ${on('classes', 'class')}>Classes</a><a href="#practice" ${on(...PRACTICE)}>Practice</a><a href="#stories" ${on('stories', 'story')}>Hand stories</a><a href="#terms" ${on('terms')}>Poker terms</a><a href="#game" ${on(...MINE)}>My game</a><a href="#help" ${on('help')}>Quick help</a>` +
+  $('nav').innerHTML = `<a href="#classes" ${on('classes', 'class')}>Classes</a><a href="#practice" ${on(...PRACTICE)}>Practice</a><a href="#stories" ${on('stories', 'story')}>Hand stories</a><a href="#terms" ${on('terms')}>Poker terms</a><a href="#game" ${on(...MINE)}>My game</a><a href="#help" ${on('help')}>Quick help</a><a href="#wsop" ${on('wsop')}>WSOP news</a>` +
     (user ? LOGOUT : server ? `<a href="#signin" ${on('signin', 'signup')}>Log in</a>` : '');
 }
 const SEATS = ['UTG', 'U1', 'U2', 'LJ', 'HJ', 'CO', 'BTN', 'SB', 'BB'], SEAT_LABEL = { UTG: '1st', SB: 'SB', BB: 'BB', BTN: '' };

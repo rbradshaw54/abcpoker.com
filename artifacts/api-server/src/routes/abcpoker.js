@@ -240,9 +240,9 @@ router.post('/owner', member(async (req, res, u) => {
   await record(u, 'Became admin with the admin code');
   res.json(view(r.rows[0]));
 }));
-const EXTRA = { v: 300, q: 300, e: 1200, me: 4, opp: 4, bd: 10, to: 20, title: 160, text: 6000, link: 500, name: 60, mean: 300, ex: 300, also: 300, group: 1 };
+const EXTRA = { v: 300, q: 300, e: 1200, me: 4, opp: 4, bd: 10, to: 20, title: 160, text: 6000, link: 500, name: 60, mean: 300, ex: 300, also: 300, group: 1, on: 10, until: 10 };
 function extraOf(b) {
-  const kind = ['hand', 'tip', 'term', 'idea'].includes(b.kind) ? b.kind : '', d = {};
+  const kind = ['hand', 'tip', 'term', 'idea', 'news'].includes(b.kind) ? b.kind : '', d = {};
   if (!kind) return { error: 'Pick what you’re adding.' };
   for (const [k, n] of Object.entries(EXTRA)) if (b[k] != null) d[k] = str(b[k], n);
   for (const k of ['me', 'opp', 'bd']) if (d[k] && !/^([2-9TJQKA][shdc]){1,5}$/.test(d[k])) return { error: 'One of the cards isn’t right.' };
@@ -255,6 +255,8 @@ function extraOf(b) {
   if (kind === 'tip' && (!d.title || !d.text)) return { error: 'Add a title and what you learned.' };
   if (kind === 'term' && (!d.name || !d.mean)) return { error: 'Add the word and what it means.' };
   if (kind === 'idea' && !d.text && !d.link && !b.photo) return { error: 'Add a few words, a link or a photo.' };
+  if (kind === 'news' && (!d.title || !d.text || !d.link)) return { error: 'News needs a headline, what happened, and a link to the source.' };
+  for (const k of ['on', 'until']) if (d[k] && !/^\d{4}-\d{2}-\d{2}$/.test(d[k])) return { error: 'One of the dates isn’t right.' };
   let photo;
   if (b.photo === null) photo = null;
   else if (b.photo) { const m = /^data:image\/jpeg;base64,([A-Za-z0-9+/=]+)$/.exec(b.photo); if (!m || m[1].length > 900000) return { error: 'That photo is too big or isn’t a photo.' }; photo = Buffer.from(m[1], 'base64'); }
@@ -262,7 +264,7 @@ function extraOf(b) {
 }
 const extraView = r => ({ id: r.id, kind: r.kind, live: r.live, at: +r.created_at, ...r.data, ...(r.has_photo ? { photo: 'api/photo/' + r.id } : {}) });
 const EXTRA_COLS = 'id, kind, data, live, created_at, photo IS NOT NULL AS has_photo';
-const what = x => `${{ hand: 'Hand', tip: 'Post', term: 'Term', idea: 'Private idea' }[x.kind]}${x.d.title || x.d.name || x.d.v ? ': ' + (x.d.title || x.d.name || x.d.v).slice(0, 80) : ''} (${x.live ? 'on the site' : 'draft'})`;
+const what = x => `${{ hand: 'Hand', tip: 'Post', term: 'Term', news: 'WSOP news', idea: 'Private idea' }[x.kind]}${x.d.title || x.d.name || x.d.v ? ': ' + (x.d.title || x.d.name || x.d.v).slice(0, 80) : ''} (${x.live ? 'on the site' : 'draft'})`;
 router.get('/extras', wrap(async (req, res) => {
   const all = req.query.all ? await userOf(req) : null;
   const r = await db.query(`SELECT ${EXTRA_COLS} FROM extras ${all && all.owner && !all.must_change ? '' : 'WHERE live'} ORDER BY id DESC LIMIT 2000`);
@@ -321,6 +323,39 @@ router.post('/password', wrap(async (req, res) => {
   await startSession(res, n.id);
   res.json(view(n));
 }));
+
+// ---------- each member's own results: cash games and tournaments. Nobody else can see them. ----------
+const RESULT_COLS = "id, to_char(played_on, 'YYYY-MM-DD') AS date, kind, place, stakes, hours::float8 AS hours, buy_in::float8 AS \"buyIn\", cash_out::float8 AS \"cashOut\", finish, entrants, note";
+function resultOf(b) {
+  const kind = ['cash', 'tournament'].includes(b.kind) ? b.kind : '';
+  if (!kind) return { error: 'Pick cash game or tournament.' };
+  const date = str(b.date, 10), when = new Date(date + 'T00:00:00Z');
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || isNaN(when) || when.toISOString().slice(0, 10) !== date || date < '1970-01-01' || when > Date.now() + 86400000) return { error: 'Pick the day you played.' };
+  const num = (v, max) => { if (v === '' || v == null) return null; const n = Number(v); return n >= 0 && n <= max ? Math.round(n * 100) / 100 : NaN; };
+  const buyIn = num(b.buyIn, 10000000), cashOut = num(b.cashOut, 100000000), hours = num(b.hours, 999);
+  const place = kind === 'tournament' ? num(b.finish, 100000) : null, field = kind === 'tournament' ? num(b.entrants, 100000) : null;
+  if (buyIn === null || cashOut === null) return { error: 'Add what you put in and what you got back. Use 0 if nothing.' };
+  if ([buyIn, cashOut, hours, place, field].some(Number.isNaN) || [place, field].some(n => n !== null && !Number.isInteger(n))) return { error: 'One of the numbers isn’t right.' };
+  if (place && field && place > field) return { error: 'Your finish can’t be higher than the number who entered.' };
+  return { values: [date, kind, str(b.place, 80), str(b.stakes, 80), hours || 0, buyIn, cashOut, place || null, field || null, str(b.note, 500)] };
+}
+router.get('/results', member(async (req, res, u) => {
+  const r = await db.query(`SELECT ${RESULT_COLS} FROM results WHERE user_id = $1 ORDER BY played_on DESC, id DESC LIMIT 5000`, [u.id]);
+  res.json({ results: r.rows });
+}));
+router.post('/results', member(async (req, res, u) => {
+  if (tooMany('res:' + u.id, 200, 60)) return res.status(429).json({ error: 'That’s a lot at once. Please wait a little.' });
+  const x = resultOf(req.body); if (x.error) return res.status(400).json({ error: x.error });
+  if ((await db.query('SELECT count(*)::int n FROM results WHERE user_id = $1', [u.id])).rows[0].n >= 5000) return res.status(400).json({ error: 'Your history is full.' });
+  const r = await db.query(`INSERT INTO results (played_on, kind, place, stakes, hours, buy_in, cash_out, finish, entrants, note, user_id) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11) RETURNING ${RESULT_COLS}`, [...x.values, u.id]);
+  res.json({ result: r.rows[0] });
+}));
+router.put('/results/:id', member(async (req, res, u) => {
+  const x = resultOf(req.body); if (x.error) return res.status(400).json({ error: x.error });
+  const r = await db.query(`UPDATE results SET played_on = $1, kind = $2, place = $3, stakes = $4, hours = $5, buy_in = $6, cash_out = $7, finish = $8, entrants = $9, note = $10 WHERE user_id = $11 AND id = $12 RETURNING ${RESULT_COLS}`, [...x.values, u.id, idOf(req)]);
+  r.rows[0] ? res.json({ result: r.rows[0] }) : res.status(404).json({ error: 'That one is gone.' });
+}));
+router.delete('/results/:id', member(async (req, res, u) => { await db.query('DELETE FROM results WHERE id = $1 AND user_id = $2', [idOf(req), u.id]); res.json({ ok: true }); }));
 
 // ---------- problem reports ----------
 router.post('/reports', wrap(async (req, res) => {
@@ -421,5 +456,7 @@ export async function initDb() {
     ALTER TABLE users ADD COLUMN IF NOT EXISTS last_login_at TIMESTAMPTZ;
     CREATE TABLE IF NOT EXISTS audit_log (id SERIAL PRIMARY KEY, at TIMESTAMPTZ NOT NULL DEFAULT now(), actor_id INTEGER, actor TEXT NOT NULL DEFAULT '', action TEXT NOT NULL, target_id INTEGER, target TEXT NOT NULL DEFAULT '', detail TEXT NOT NULL DEFAULT '');
     CREATE TABLE IF NOT EXISTS reports (id SERIAL PRIMARY KEY, at TIMESTAMPTZ NOT NULL DEFAULT now(), user_id INTEGER, email TEXT NOT NULL DEFAULT '', page TEXT NOT NULL DEFAULT '', context TEXT NOT NULL DEFAULT '', note TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'open');
+    CREATE TABLE IF NOT EXISTS results (id SERIAL PRIMARY KEY, user_id INTEGER NOT NULL REFERENCES users ON DELETE CASCADE, played_on DATE NOT NULL, kind TEXT NOT NULL, place TEXT NOT NULL DEFAULT '', stakes TEXT NOT NULL DEFAULT '', hours NUMERIC(5,2) NOT NULL DEFAULT 0, buy_in NUMERIC(12,2) NOT NULL, cash_out NUMERIC(12,2) NOT NULL, finish INTEGER, entrants INTEGER, note TEXT NOT NULL DEFAULT '', created_at TIMESTAMPTZ NOT NULL DEFAULT now());
+    CREATE INDEX IF NOT EXISTS results_user ON results (user_id);
     DELETE FROM sessions WHERE expires_at < now(); DELETE FROM resets WHERE expires_at < now();`);
 }

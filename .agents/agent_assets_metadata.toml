@@ -6,13 +6,13 @@ id = "hnhQ032d5aH2doHQroaIH"
 uri = "file://documents/abcPoker_Master_Requirements_List.pdf"
 type = "pdf"
 title = "abcPoker Master Requirements List"
-description = "Updated: weak-spot review is built; session and results tracker added as an idea."
+description = "Updated with the session and results tracker and WSOP news."
 logical_id = "bbc4f26b-96f4-44c0-902a-bf3164cb3806"
-content_hash = "sha256:9d9927e9ca16ac23f8177bf489856d1a20378c6c0d9bd79ea07a2e4db522dcfe"
-size = 139877
-mtime_ms = 1798064891426
-storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:a68bae2b-b87b-4904-b9e9-29c95af5b919/bbc4f26b-96f4-44c0-902a-bf3164cb3806/a6ab6af2-12b7-4d5c-bfee-c0da15695525"
-storage_version_token = "1798064892425548"
+content_hash = "sha256:ed362d700d1ced477dcd95c9fc64f1346b79dde7a7e76b3f2e3a4dfc774bc047"
+size = 145126
+mtime_ms = 1798065280031
+storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:a68bae2b-b87b-4904-b9e9-29c95af5b919/bbc4f26b-96f4-44c0-902a-bf3164cb3806/4f63674a-2e1e-4266-b2ef-1accd6db595e"
+storage_version_token = "1798065281042565"
 content_type = "application/pdf"
 
 [[outputs]]
