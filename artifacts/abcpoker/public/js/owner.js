@@ -59,7 +59,7 @@ pages.owner = async () => {
   if (otab === 'list') drawList(); else if (otab === 'stats') drawStats(); else if (otab === 'users') App.drawUsers(); else if (otab === 'log') App.drawLog(); else drawAdd();
 };
 pages.admin = pages.owner; // "#owner" still works too
-acts['o-tab'] = v => { if (v === 'review') return App.go('review'); otab = v; App.tab = v; if (v === 'add' && !editing) { D = { kind: D.kind }; photo = undefined; } pages.owner(); };
+acts['o-tab'] = v => { if (v === 'review') return App.go('review'); App.toast(''); otab = v; if (v === 'add' && !editing) { D = { kind: D.kind }; photo = undefined; } pages.owner(); };
 acts['form-fcode'] = async f => { const r = await api('POST', 'owner', { code: $('oc').value }); if (r.error) return f.querySelector('.err').textContent = r.error; App.user = r.user; App.nav(); pages.owner(); };
 
 const field = (id, label, rows, max, ph = '', req = '') => `<label>${label}${rows ? `<textarea id="${id}" rows="${rows}" maxlength="${max}" placeholder="${esc(ph)}" ${req}>${esc(D[id.slice(2)] || '')}</textarea>` : `<input id="${id}" maxlength="${max}" placeholder="${esc(ph)}" value="${esc(D[id.slice(2)] || '')}" ${req}>`}</label>`;

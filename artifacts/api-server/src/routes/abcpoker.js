@@ -298,7 +298,7 @@ router.get('/stats', owner(async (req, res) => {
       count(*) FILTER (WHERE NOT owner AND status = 'active' AND plan = 'annual')::int annual,
       count(*) FILTER (WHERE status = 'disabled')::int disabled,
       count(*) FILTER (WHERE status = 'banned')::int banned,
-      count(*) FILTER (WHERE created_at > now() - interval '30 days')::int month,
+      count(*) FILTER (WHERE created_at > now() - interval '30 days')::int AS month,
       count(*) FILTER (WHERE last_login_at > now() - interval '7 days')::int active_week
     FROM users`)).rows[0];
   const passed = (await db.query("SELECT k, count(*)::int n FROM users, jsonb_object_keys(CASE WHEN jsonb_typeof(progress->'passed') = 'object' THEN progress->'passed' ELSE '{}' END) k GROUP BY k")).rows;
