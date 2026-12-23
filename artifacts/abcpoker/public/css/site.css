@@ -20,6 +20,8 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
 .brand{font:700 25px "Zilla Slab",Georgia,serif;color:#fff;text-decoration:none;padding:6px 0}
 nav{display:flex;flex-wrap:wrap;gap:0 4px;margin-left:-10px}
 nav a{color:#fff;text-decoration:none;padding:9px 10px;border-radius:8px;font-weight:600}
+nav button{background:none;border:0;color:#fff;font:inherit;font-weight:600;padding:9px 10px;border-radius:8px;cursor:pointer}
+nav button:hover{text-decoration:underline}
 nav a:hover{text-decoration:underline}nav a[aria-current]{background:#ffffff2b}
 .note{background:var(--gold);color:#141b2b;padding:8px 16px;text-align:center;font-size:16px}
 .foot{border-top:1px solid var(--line);color:var(--soft);font-size:16px;padding-block:22px;margin-top:24px}

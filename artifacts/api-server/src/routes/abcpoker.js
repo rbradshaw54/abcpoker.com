@@ -101,7 +101,7 @@ router.post('/signup', wrap(async (req, res) => {
   if (!email) return res.status(400).json({ error: 'Please enter a valid email address.' });
   if (bad) return res.status(400).json({ error: bad });
   const r = await db.query('INSERT INTO users (name, email, password) VALUES ($1, $2, $3) ON CONFLICT (email) DO NOTHING RETURNING *', [name, email, await hashPassword(req.body.password)]);
-  if (!r.rows[0]) return res.status(409).json({ error: 'That email already has an account. Try signing in.' });
+  if (!r.rows[0]) return res.status(409).json({ error: 'That email already has an account. Try logging in.' });
   await startSession(res, r.rows[0].id);
   res.json(view(r.rows[0]));
 }));
@@ -127,7 +127,7 @@ router.post('/logout', wrap(async (req, res) => {
 
 router.put('/progress', wrap(async (req, res) => {
   const u = await userOf(req);
-  if (!u) return res.status(401).json({ error: 'Please sign in.' });
+  if (!u) return res.status(401).json({ error: 'Please log in.' });
   const c = await db.connect();
   try {
     await c.query('BEGIN');
@@ -141,7 +141,7 @@ router.put('/progress', wrap(async (req, res) => {
 
 router.delete('/me', wrap(async (req, res) => {
   const u = await userOf(req);
-  if (!u) return res.status(401).json({ error: 'Please sign in.' });
+  if (!u) return res.status(401).json({ error: 'Please log in.' });
   if (tooMany('del:' + u.id, 10, 15)) return res.status(429).json({ error: 'Too many tries. Please wait 15 minutes.' });
   if (!await checkPassword(String(req.body.password || '').slice(0, 200), u.password)) return res.status(401).json({ error: 'That password isn’t right.' });
   await db.query('DELETE FROM users WHERE id = $1', [u.id]);
@@ -182,7 +182,7 @@ router.post('/reset', wrap(async (req, res) => {
 // ---------- My Hands: each member's private notebook ----------
 const LINES = { kind: 10, me: 4, bd: 10, text: 3000, res: 10, luck: 10 };
 const noteOf = b => { const d = {}; for (const [k, n] of Object.entries(LINES)) d[k] = str(b[k], n); return d; };
-const member = fn => wrap(async (req, res) => { const u = await userOf(req); return u ? fn(req, res, u) : res.status(401).json({ error: 'Please sign in.' }); });
+const member = fn => wrap(async (req, res) => { const u = await userOf(req); return u ? fn(req, res, u) : res.status(401).json({ error: 'Please log in.' }); });
 const idOf = req => /^\d{1,9}$/.test(req.params.id) ? Number(req.params.id) : 0;
 router.get('/notes', member(async (req, res, u) => {
   const r = await db.query('SELECT id, data, created_at FROM notes WHERE user_id = $1 ORDER BY id DESC LIMIT 1000', [u.id]);

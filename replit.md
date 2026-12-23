@@ -39,6 +39,7 @@ Level test, classes, practice games, poker terms, hand stories, private notebook
 
 - Don't redesign or rewrite poker content. Build roadmap items or ideas only when asked for by name.
 - Say "Admin", not "Owner", in anything people read. Code names and the OWNER_CODE secret stay as they are.
+- The admin account sees only admin tools; members see the learning menu. Menu says Log in / Log out.
 - No play-against-the-computer mode, real-money play, or betting links.
 
 ## Gotchas

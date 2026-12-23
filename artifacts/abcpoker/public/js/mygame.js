@@ -4,7 +4,7 @@ const { $, esc, card, cards, render, top, getX, setX, acts, pages, felt, back, p
 const { sp, mix } = Poker;
 const home = () => back('game', 'My game');
 const day = t => new Date(t).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
-const needAccount = (what) => App.server && !App.user ? (render(felt(`<h1>${what}</h1><p class="big">Create a free account so this is saved and only you can see it.</p><div class="nav"><a class="btn go" href="#signup">Create an account</a><a class="btn" href="#signin">Sign in</a></div>`), what), true) : false;
+const needAccount = (what) => App.server && !App.user ? (render(felt(`<h1>${what}</h1><p class="big">Create a free account so this is saved and only you can see it.</p><div class="nav"><a class="btn go" href="#signup">Create an account</a><a class="btn" href="#signin">Log in</a></div>`), what), true) : false;
 
 // ---------- hub ----------
 pages.game = () => {

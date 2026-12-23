@@ -49,7 +49,7 @@ pages.new = id => {
 let D = { kind: 'hand' }, otab = 'add', editing = 0, photo, said = '';
 const HELP = { hand: 'A hand becomes a question. It shows up under “New from the table,” and in a class if you pick one.', tip: 'A short post in your own words. It goes on the home page under “New on the site.”', term: 'A word or saying you heard. It goes right into the word list.', idea: 'A private place to park something you want to use later: a note, a link or a photo. Nobody else can see it.' };
 pages.owner = async () => {
-  if (App.server && !App.user) return render(felt('<h1>Admin page</h1><p class="big">Sign in first. Then enter your admin code once.</p><div class="nav"><a class="btn go" href="#signin">Sign in</a><a class="btn" href="#signup">Create an account</a></div>'), 'Admin');
+  if (App.server && !App.user) return render(felt('<h1>Admin page</h1><p class="big">Log in first. Then enter your admin code once.</p><div class="nav"><a class="btn go" href="#signin">Log in</a><a class="btn" href="#signup">Create an account</a></div>'), 'Admin');
   if (App.server && !App.user.owner) return render(felt('<h1>Admin page</h1><p class="big">Enter the admin code. You only have to do this once for each account.</p>') + '<section class="in pad"><form id="fcode"><label>Admin code<input id="oc" type="password" autocomplete="off" required></label><p class="err" role="alert"></p><button class="btn go">Unlock</button></form><p class="soft" style="margin-top:16px">The admin code is the secret named OWNER_CODE in Replit.</p></section>', 'Admin');
   if (App.server && !loadedAll) await App.loadExtras(true);
   if (!/^#(admin|owner)/.test(location.hash)) return;

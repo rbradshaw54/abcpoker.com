@@ -57,10 +57,13 @@ const phName = p => p.n === 4 ? p.name : `Phase ${p.n}: ${p.name}`;
 function render(html, title) { $('app').innerHTML = html; document.title = title ? `${title} | ${NAME}` : NAME; }
 function top() { scrollTo(0, 0); const h = document.querySelector('main h1'); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } }
 const PRACTICE = ['practice', 'chart', 'drill', 'quiz', 'guess', 'odds', 'ahead', 'could', 'flop', 'bluff', 'gear', 'ready', 'watch', 'cards'], MINE = ['game', 'progress', 'notes', 'tonight', 'plan', 'goal', 'badnight'];
+const isAdmin = () => !!(user && user.owner), LOGOUT = '<button type="button" id="navout">Log out</button>', ADMIN_PAGES = ['admin', 'owner', 'review', 'about', 'reset'];
 function nav() {
   const h = location.hash.slice(1) || 'home', on = (...k) => k.some(x => h === x || h.startsWith(x + '-')) ? 'aria-current="page"' : '';
+  // The admin account gets the admin tools only. Members get the learning menu.
+  if (isAdmin()) return void ($('nav').innerHTML = LOGOUT);
   $('nav').innerHTML = `<a href="#classes" ${on('classes', 'class')}>Classes</a><a href="#practice" ${on(...PRACTICE)}>Practice</a><a href="#stories" ${on('stories', 'story')}>Hand stories</a><a href="#terms" ${on('terms')}>Poker terms</a><a href="#game" ${on(...MINE)}>My game</a>` +
-    (user && user.owner || !server ? `<a href="#admin" ${on('admin', 'owner', 'review')}>Admin</a>` : '') + (user || !server ? '' : `<a href="#signin" ${on('signin', 'signup')}>Sign in</a>`);
+    (user ? LOGOUT : server ? `<a href="#signin" ${on('signin', 'signup')}>Log in</a>` : '');
 }
 const SEATS = ['UTG', 'U1', 'U2', 'LJ', 'HJ', 'CO', 'BTN', 'SB', 'BB'], SEAT_LABEL = { UTG: '1st', SB: 'SB', BB: 'BB', BTN: '' };
 function ring(s) {
@@ -125,7 +128,7 @@ function deal() { L.x = L.stage === 'prac' ? L.prac[L.queue[0]] : L.check[L.i]; 
 function classPage(id) {
   const c = CLASSES.find(x => x.id === id);
   if (!c || !open(c.ph)) return go('classes');
-  if (locked(c)) return render(`<section class="felt"><div class="in stack"><h1>${c.name}</h1><p class="big">Create a free account to take this class. We’ll save your progress and your badges.</p><div class="nav"><a class="btn go" href="#signup">Create an account</a><a class="btn" href="#signin">Sign in</a></div></div></section>`, c.name);
+  if (locked(c)) return render(`<section class="felt"><div class="in stack"><h1>${c.name}</h1><p class="big">Create a free account to take this class. We’ll save your progress and your badges.</p><div class="nav"><a class="btn go" href="#signup">Create an account</a><a class="btn" href="#signin">Log in</a></div></div></section>`, c.name);
   if (!L || L.c !== c || L.stage === 'end') newClass(c);
   drawClass();
 }
@@ -251,19 +254,19 @@ function progress() {
   render(`<section class="felt"><div class="in stack"><p><a href="#game">My game</a></p><h1>My badges</h1><p class="big">${n} of ${CLASSES.length} classes passed.${t.length ? ` Your level: ${LEVELS[levelOf(t[t.length - 1].n)][0]}.` : ''}</p></div></section>
   <section class="in pad">${PHASES.map(p => `<h2 style="margin-top:12px">${phName(p)}</h2><div class="badges">${CLASSES.filter(c => c.ph === p.n).map(c => `<div>${chip(c, P.passed[c.id])}<span class="${P.passed[c.id] ? '' : 'soft'}">${c.badge}</span></div>`).join('')}<div>${chip(p, phaseDone(p.n))}<b class="${phaseDone(p.n) ? '' : 'soft'}">${p.badge}</b></div></div><br>`).join('')}
   <h2>My test scores</h2>${t.length ? `<div class="areas">${t.slice(-6).map(x => `<div><div class="l"><span>${new Date(x.at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}: ${LEVELS[levelOf(x.n)][0]}</span><span>${x.n} of 20</span></div><div class="bar"><i style="width:${x.n * 5}%"></i></div></div>`).join('')}</div>` : '<p style="margin-top:8px">You haven’t taken the level test yet. <a href="#test">Take it now</a></p>'}
-  ${user ? `<h2 style="margin-top:28px">My account</h2><p style="margin-top:8px">${esc(user.name)}, ${esc(user.email)}</p><div class="nav"><button class="btn" id="out">Sign out</button></div><details style="margin-top:18px"><summary>Delete my account</summary><form id="fdel" style="margin-top:12px"><p>This erases your account, badges and scores. It can’t be undone.</p><label>Your password<input type="password" id="dp" autocomplete="current-password" required></label><p class="err" role="alert"></p><button class="btn">Delete my account</button></form></details>` : ''}</section>`, 'My badges');
+  ${user ? `<h2 style="margin-top:28px">My account</h2><p style="margin-top:8px">${esc(user.name)}, ${esc(user.email)}</p><div class="nav"><button class="btn" id="out">Log out</button></div><details style="margin-top:18px"><summary>Delete my account</summary><form id="fdel" style="margin-top:12px"><p>This erases your account, badges and scores. It can’t be undone.</p><label>Your password<input type="password" id="dp" autocomplete="current-password" required></label><p class="err" role="alert"></p><button class="btn">Delete my account</button></form></details>` : ''}</section>`, 'My badges');
 }
 
-// ---------- sign in ----------
+// ---------- log in ----------
 function account(kind, tok) {
   if (user) return go('progress');
-  const f = { signin: ['Sign in', '', 'Sign in'], signup: ['Create your account', 'It’s free. We’ll save your level, your classes and your badges.', 'Create account'], forgot: ['Forgot your password?', 'Enter your email and we’ll send you a link to choose a new one.', 'Send the link'], reset: ['Choose a new password', '', 'Save and sign in'] }[kind];
+  const f = { signin: ['Log in', '', 'Log in'], signup: ['Create your account', 'It’s free. We’ll save your level, your classes and your badges.', 'Create account'], forgot: ['Forgot your password?', 'Enter your email and we’ll send you a link to choose a new one.', 'Send the link'], reset: ['Choose a new password', '', 'Save and log in'] }[kind];
   const guest = kind === 'signup' && readLocal() ? ' What you’ve done so far will come with you.' : '';
   render(`<section class="felt"><div class="in stack"><h1>${f[0]}</h1>${f[1] ? `<p class="big">${f[1]}${guest}</p>` : ''}</div></section><section class="in pad">${server ? `<form id="fa" data-kind="${kind}" data-tok="${esc(tok || '')}">
     ${kind === 'signup' ? '<label>First name<input id="an" autocomplete="given-name" maxlength="60" required></label>' : ''}
     ${kind !== 'reset' ? '<label>Email<input id="ae" type="email" autocomplete="email" maxlength="200" required></label>' : ''}
     ${kind !== 'forgot' ? `<label>${kind === 'signin' ? 'Password' : 'Password (at least 8 characters)'}<input id="ap" type="password" autocomplete="${kind === 'signin' ? 'current' : 'new'}-password" ${kind === 'signin' ? '' : 'minlength="8"'} maxlength="200" required></label>` : ''}
-    <p class="err" role="alert"></p><button class="btn go">${f[2]}</button></form><p style="margin-top:18px">${kind === 'signin' ? '<a href="#signup">Create an account</a>, or <a href="#forgot">reset your password</a>' : '<a href="#signin">Back to sign in</a>'}</p>`
+    <p class="err" role="alert"></p><button class="btn go">${f[2]}</button></form><p style="margin-top:18px">${kind === 'signin' ? '<a href="#signup">Create an account</a>, or <a href="#forgot">reset your password</a>' : '<a href="#signin">Back to log in</a>'}</p>`
     : '<p class="big">Accounts turn on when the site runs on its own server. In this preview you don’t need one: every class is open, and your progress is kept in this browser.</p><div class="nav"><a class="btn go" href="#classes">Go to the classes</a></div>'}</section>`, f[0]);
 }
 async function submit(e) {
@@ -287,6 +290,7 @@ function leave() { user = null; P = fresh(); writeLocal(null); L = T = S = null;
 function go(h) { if (location.hash === '#' + h) route(); else location.hash = h; }
 function route() {
   const h = location.hash.slice(1) || 'home', [a, ...rest] = h.split('-'), b = rest.join('-');
+  if (isAdmin() && !ADMIN_PAGES.includes(a)) return location.replace('#admin');
   nav(); if (route.was !== h) toast(''); route.was = h;
   if (a === 'class') classPage(b); else if (a === 'story') storyPage(b);
   else if (a === 'reset') account('reset', b); else if (['signin', 'signup', 'forgot'].includes(a)) account(a);
@@ -315,8 +319,10 @@ $('app').addEventListener('click', async e => {
   else if (b.id === 'again') { T = null; test(); top(); }
   else if (b.id === 'prev') phrase(Math.max(0, S.i - 1));
   else if (b.id === 'fwd') phrase((S.i + 1) % S.s.t.length);
-  else if (b.id === 'out') { const r = await api('POST', 'logout', {}); if (r.error) toast(r.error); else leave(); }
+  else if (b.id === 'out') await logout();
 });
+async function logout() { const r = await api('POST', 'logout', {}); if (r.error) toast(r.error); else leave(); }
+$('nav').addEventListener('click', e => { if (e.target.id === 'navout') logout(); });
 addEventListener('hashchange', route);
 async function begin() {
   const guest = readLocal(); if (guest) P = { ...P, ...guest, x: guest.x || {} };
