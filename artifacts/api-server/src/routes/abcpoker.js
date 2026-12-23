@@ -171,6 +171,7 @@ router.delete('/me', wrap(async (req, res) => {
   // They asked to be erased, so take their email out of the log too.
   await db.query("UPDATE audit_log SET actor = 'deleted account' WHERE actor_id = $1", [u.id]);
   await db.query("UPDATE audit_log SET target = 'deleted account', detail = '' WHERE target_id = $1 OR lower(target) = $2", [u.id, u.email]);
+  await db.query("UPDATE reports SET user_id = NULL, email = '' WHERE user_id = $1", [u.id]);
   await record(null, 'A member deleted their own account');
   res.clearCookie(COOKIE, { path: '/' });
   res.json({ ok: true });
@@ -321,6 +322,32 @@ router.post('/password', wrap(async (req, res) => {
   res.json(view(n));
 }));
 
+// ---------- problem reports ----------
+router.post('/reports', wrap(async (req, res) => {
+  if (tooMany('rep:' + req.ip, 10, 60)) return res.status(429).json({ error: 'That’s a lot of reports. Please wait an hour.' });
+  const note = str(req.body.note, 1000);
+  if (!note) return res.status(400).json({ error: 'Add a few words first.' });
+  const u = await userOf(req);
+  await db.query('INSERT INTO reports (user_id, email, page, context, note) VALUES ($1, $2, $3, $4, $5)', [u ? u.id : null, u ? u.email : '', str(req.body.page, 60), str(req.body.context, 1000), note]);
+  res.json({ ok: true });
+}));
+router.get('/admin/reports', owner(async (req, res) => {
+  const r = await db.query("SELECT id, at, email, page, context, note, status FROM reports ORDER BY (status = 'fixed'), id DESC LIMIT 200");
+  res.json({ reports: r.rows.map(x => ({ ...x, at: +x.at })) });
+}));
+router.put('/admin/reports/:id', owner(async (req, res, admin) => {
+  if (!['open', 'fixed'].includes(req.body.status)) return res.status(400).json({ error: 'That choice isn’t available.' });
+  const r = await db.query('UPDATE reports SET status = $1 WHERE id = $2 RETURNING note', [req.body.status, idOf(req)]);
+  if (!r.rows[0]) return res.status(404).json({ error: 'That one is gone.' });
+  await record(admin, req.body.status === 'fixed' ? 'Marked a report fixed' : 'Reopened a report', null, r.rows[0].note.slice(0, 80));
+  res.json({ ok: true });
+}));
+router.delete('/admin/reports/:id', owner(async (req, res, admin) => {
+  const r = await db.query('DELETE FROM reports WHERE id = $1 RETURNING note', [idOf(req)]);
+  if (r.rows[0]) await record(admin, 'Deleted a report', null, r.rows[0].note.slice(0, 80));
+  res.json({ ok: true });
+}));
+
 // ---------- user management ----------
 const PLANS = ['free', 'monthly', 'annual'], STATUSES = ['active', 'disabled', 'banned'], ROLES = ['member', 'admin'];
 const USER_COLS = 'id, name, email, owner, status, plan, must_change, created_at, last_login_at';
@@ -393,5 +420,6 @@ export async function initDb() {
     ALTER TABLE users ADD COLUMN IF NOT EXISTS must_change BOOLEAN NOT NULL DEFAULT false;
     ALTER TABLE users ADD COLUMN IF NOT EXISTS last_login_at TIMESTAMPTZ;
     CREATE TABLE IF NOT EXISTS audit_log (id SERIAL PRIMARY KEY, at TIMESTAMPTZ NOT NULL DEFAULT now(), actor_id INTEGER, actor TEXT NOT NULL DEFAULT '', action TEXT NOT NULL, target_id INTEGER, target TEXT NOT NULL DEFAULT '', detail TEXT NOT NULL DEFAULT '');
+    CREATE TABLE IF NOT EXISTS reports (id SERIAL PRIMARY KEY, at TIMESTAMPTZ NOT NULL DEFAULT now(), user_id INTEGER, email TEXT NOT NULL DEFAULT '', page TEXT NOT NULL DEFAULT '', context TEXT NOT NULL DEFAULT '', note TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'open');
     DELETE FROM sessions WHERE expires_at < now(); DELETE FROM resets WHERE expires_at < now();`);
 }

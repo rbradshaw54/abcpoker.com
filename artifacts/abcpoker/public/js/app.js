@@ -62,7 +62,7 @@ function nav() {
   const h = location.hash.slice(1) || 'home', on = (...k) => k.some(x => h === x || h.startsWith(x + '-')) ? 'aria-current="page"' : '';
   // The admin account gets the admin tools only. Members get the learning menu.
   if (isAdmin() || (user && user.mustChange)) return void ($('nav').innerHTML = LOGOUT);
-  $('nav').innerHTML = `<a href="#classes" ${on('classes', 'class')}>Classes</a><a href="#practice" ${on(...PRACTICE)}>Practice</a><a href="#stories" ${on('stories', 'story')}>Hand stories</a><a href="#terms" ${on('terms')}>Poker terms</a><a href="#game" ${on(...MINE)}>My game</a>` +
+  $('nav').innerHTML = `<a href="#classes" ${on('classes', 'class')}>Classes</a><a href="#practice" ${on(...PRACTICE)}>Practice</a><a href="#stories" ${on('stories', 'story')}>Hand stories</a><a href="#terms" ${on('terms')}>Poker terms</a><a href="#game" ${on(...MINE)}>My game</a><a href="#help" ${on('help')}>Quick help</a>` +
     (user ? LOGOUT : server ? `<a href="#signin" ${on('signin', 'signup')}>Log in</a>` : '');
 }
 const SEATS = ['UTG', 'U1', 'U2', 'LJ', 'HJ', 'CO', 'BTN', 'SB', 'BB'], SEAT_LABEL = { UTG: '1st', SB: 'SB', BB: 'BB', BTN: '' };

@@ -6,13 +6,13 @@ id = "hnhQ032d5aH2doHQroaIH"
 uri = "file://documents/abcPoker_Master_Requirements_List.pdf"
 type = "pdf"
 title = "abcPoker Master Requirements List"
-description = "Updated with the activity log, user management and analytics."
+description = "Updated: quick help, tap a poker word and problem reports are now built."
 logical_id = "bbc4f26b-96f4-44c0-902a-bf3164cb3806"
-content_hash = "sha256:df257c628e415c8b1a901e0d30d1e5c595c87936616dd63683dcdd2baa35ecf1"
-size = 141506
-mtime_ms = 1798063131074
-storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:a68bae2b-b87b-4904-b9e9-29c95af5b919/bbc4f26b-96f4-44c0-902a-bf3164cb3806/a1e1da89-75b1-45cc-914c-436878e05f56"
-storage_version_token = "1798063131988274"
+content_hash = "sha256:b27624ca3b692180980805777bdfbcff1685270ac5f74807409c42533f78792f"
+size = 139046
+mtime_ms = 1798064604733
+storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:a68bae2b-b87b-4904-b9e9-29c95af5b919/bbc4f26b-96f4-44c0-902a-bf3164cb3806/c9d274fe-bfdb-40a7-80e5-1cf64cb2ac06"
+storage_version_token = "1798064605515301"
 content_type = "application/pdf"
 
 [[outputs]]

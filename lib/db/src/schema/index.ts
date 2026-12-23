@@ -61,3 +61,14 @@ export const auditLogTable = pgTable("audit_log", {
   target: text("target").notNull().default(""),
   detail: text("detail").notNull().default(""),
 });
+
+export const reportsTable = pgTable("reports", {
+  id: serial("id").primaryKey(),
+  at: timestamp("at", { withTimezone: true }).notNull().defaultNow(),
+  userId: integer("user_id"),
+  email: text("email").notNull().default(""),
+  page: text("page").notNull().default(""),
+  context: text("context").notNull().default(""),
+  note: text("note").notNull(),
+  status: text("status").notNull().default("open"),
+});

@@ -231,6 +231,8 @@ acts['could-next'] = () => { H = { ...H, n: (H.n + 1) % SPOTS.length, on: { stro
 // ---------- What should I do on this flop? ----------
 const ASK = [['last', 'Do you act last?', [['y', 'Yes'], ['n', 'No']]], ['one', 'How many opponents?', [['y', 'Just one'], ['n', 'Two or more']]], ['me', 'Did you raise before the flop?', [['y', 'Yes'], ['n', 'No']]], ['wet', 'Are straight or flush draws possible?', [['y', 'Yes'], ['n', 'Not really']]], ['h', 'How strong is your hand?', [['s', 'Two pair or better'], ['t', 'Top pair or a bigger pair'], ['m', 'A smaller pair'], ['d', 'A strong draw'], ['x', 'Nothing']]], ['b', 'Has anyone bet?', [['n', 'No'], ['b', 'One bet'], ['r', 'A bet and a raise']]]];
 let F = {};
+App.ASK = ASK;
+App.advise = advise;
 function advise({ last, one, me, wet, h, b }) {
   if (b === 'r') return h === 's' ? ['Raise', 'Two people like this flop and you have a big hand. Get the money in now.'] : h === 'd' ? ['Check the price, then usually fold', 'You’d be paying a lot, and someone could raise again. Call only if the pot is big and your draw is to the best hand.'] : ['Fold', 'A bet and a raise means real strength. One pair, or less, isn’t enough here.'];
   if (b === 'b') {

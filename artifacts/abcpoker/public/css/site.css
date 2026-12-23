@@ -175,3 +175,11 @@ form.wide{max-width:680px}select{font:inherit;color:inherit;font-weight:400;widt
 .pw .eye{position:absolute;right:2px;top:50%;transform:translateY(-50%);width:48px;height:46px;display:grid;place-items:center;background:none;border:0;border-radius:8px;color:#4a5468}
 /* phones: a shorter menu, since it's always on screen */
 @media(max-width:600px){.head .in{padding-block:4px}.head .brand{font-size:21px}nav a,nav button{padding:6px 7px;font-size:15px}nav{margin-left:-7px}}
+/* tap a poker word */
+.tw{text-decoration:underline dotted 2px;text-underline-offset:3px;cursor:pointer}
+.pop{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--bg);color:var(--ink);border-top:4px solid var(--felt);box-shadow:0 -6px 24px #0004;padding:14px 0;max-height:60vh;overflow:auto}
+.pop[hidden]{display:none}.pop .in{display:flex;gap:16px;align-items:start;justify-content:space-between}
+/* report a problem */
+.rep{display:block;font-size:15px;margin-top:8px}.repbox{margin-top:12px;max-width:640px}
+/* quick help */
+#help-answer{margin-top:22px}

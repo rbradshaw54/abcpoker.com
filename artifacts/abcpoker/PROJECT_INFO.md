@@ -37,6 +37,7 @@ public/js/chart.js             The starting-hand chart (the only copy of those h
 public/js/app.js               Navigation, sign-in, classes, level test, stories, terms, badges
 public/js/admin.js                 Users, activity log, forced password change
 public/js/badge-art.js             The picture on each class badge
+public/js/help.js                  Quick help, tap-a-word, report a problem
 public/js/ui.js                    Show/hide password and the fixed top menu
 public/js/practice.js          Practice games and table tools
 public/js/mygame.js            Notebook, tonight's counter, weekly goal, game plan, about page

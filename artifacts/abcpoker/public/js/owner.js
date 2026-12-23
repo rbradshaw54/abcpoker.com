@@ -53,10 +53,10 @@ pages.owner = async () => {
   if (App.server && !App.user.owner) return render(felt('<h1>Admin page</h1><p class="big">Enter the admin code. You only have to do this once for each account.</p>') + '<section class="in pad"><form id="fcode"><label>Admin code<input id="oc" type="password" autocomplete="off" required></label><p class="err" role="alert"></p><button class="btn go">Unlock</button></form><p class="soft" style="margin-top:16px">The admin code is the secret named OWNER_CODE in Replit.</p></section>', 'Admin');
   if (App.server && !loadedAll) await App.loadExtras(true);
   if (!/^#(admin|owner)/.test(location.hash)) return;
-  const tabs = [['add', editing ? 'Change this one' : 'Add something new'], ['list', `Everything I’ve added (${items.length})`], ...(App.server ? [['users', 'Users'], ['log', 'Activity log'], ['stats', 'Analytics']] : []), ['review', 'Check every answer']];
+  const tabs = [['add', editing ? 'Change this one' : 'Add something new'], ['list', `Everything I’ve added (${items.length})`], ...(App.server ? [['users', 'Users'], ['reports', 'Reports'], ['log', 'Activity log'], ['stats', 'Analytics']] : []), ['review', 'Check every answer']];
   render(felt(`<h1>Admin page</h1><p class="big">Learned something at the table or saw something good online? Add it here.</p>${App.server ? '' : '<p>This is the preview, so what you add stays in this browser only. On the real site it goes live for everyone.</p>'}${pills('o-tab', tabs, otab, 'Admin pages')}`) + `<section class="in pad">${said ? `<p class="said" role="status">${said}</p>` : ''}<div id="obody"></div></section>`, 'Admin');
   said = '';
-  if (otab === 'list') drawList(); else if (otab === 'stats') drawStats(); else if (otab === 'users') App.drawUsers(); else if (otab === 'log') App.drawLog(); else drawAdd();
+  if (otab === 'list') drawList(); else if (otab === 'stats') drawStats(); else if (otab === 'users') App.drawUsers(); else if (otab === 'reports') App.drawReports(); else if (otab === 'log') App.drawLog(); else drawAdd();
 };
 pages.admin = pages.owner; // "#owner" still works too
 acts['o-tab'] = v => { if (v === 'review') return App.go('review'); App.toast(''); otab = v; if (v === 'add' && !editing) { D = { kind: D.kind }; photo = undefined; } pages.owner(); };

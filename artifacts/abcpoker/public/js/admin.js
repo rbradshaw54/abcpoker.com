@@ -68,6 +68,29 @@ App.drawLog = () => {
 acts['form-lfind'] = () => { lq = $('lq').value.trim(); loadLog(); };
 acts['l-older'] = () => loadLog(entries[entries.length - 1].id);
 
+// ---------- problem reports from members ----------
+let reports = [];
+const report = x => `<div class="a own"><div><h3>${esc(x.note)}</h3><p class="soft">${x.status === 'fixed' ? '<b>Fixed.</b> ' : ''}${when(x.at)}, from ${esc(x.email || 'a visitor')}, on page “${esc(x.page)}”</p><p>${esc(x.context)}</p></div><div class="nav"><button class="btn" data-act="r-mark" data-v="${x.id}">${x.status === 'fixed' ? 'Reopen' : 'Mark fixed'}</button><button class="btn" data-act="r-del" data-v="${x.id}">Delete</button></div></div>`;
+const listReports = () => { if ($('rlist')) $('rlist').innerHTML = reports.length ? reports.map(report).join('') : '<p class="big">No reports. Members can send one from the link under an answer.</p>'; };
+App.drawReports = async () => {
+  $('obody').innerHTML = '<div id="rlist"><p>Loading…</p></div>';
+  const r = await api('GET', 'admin/reports');
+  if (r.error) return toast(r.error);
+  reports = r.reports; listReports();
+};
+acts['r-mark'] = async v => {
+  const x = reports.find(x => String(x.id) === v), status = x.status === 'fixed' ? 'open' : 'fixed';
+  const r = await api('PUT', 'admin/reports/' + v, { status });
+  if (r.error) return toast(r.error);
+  x.status = status; listReports();
+};
+acts['r-del'] = async (v, b) => {
+  if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'Tap again to delete'; return; }
+  const r = await api('DELETE', 'admin/reports/' + v, {});
+  if (r.error) return toast(r.error);
+  reports = reports.filter(x => String(x.id) !== v); listReports();
+};
+
 // ---------- replace a temporary password ----------
 App.mustChange = () => render(`<section class="felt"><div class="in stack"><h1>Choose your own password</h1><p class="big">You logged in with a temporary one. Pick a new password to continue.</p></div></section><section class="in pad"><form id="newpw"><label>New password (at least 8 characters)<input id="np" type="password" autocomplete="new-password" minlength="8" maxlength="200" required></label><p class="err" role="alert"></p><button class="btn go">Save password</button></form></section>`, 'Choose your own password');
 acts['form-newpw'] = async f => {
@@ -78,5 +101,5 @@ acts['form-newpw'] = async f => {
 
 // Forget what was on screen when someone logs out.
 const forget = App.forget;
-App.forget = () => { users = []; entries = []; temp = null; q = lq = ''; if (forget) forget(); };
+App.forget = () => { users = []; entries = []; reports = []; temp = null; q = lq = ''; if (forget) forget(); };
 }
