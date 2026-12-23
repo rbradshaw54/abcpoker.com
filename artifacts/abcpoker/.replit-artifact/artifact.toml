@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "abcPoker"
+description = "A plain-English No Limit Hold'em learning site with a level test, classes, practice games, poker terms, member accounts and an owner page."
+version = "1.0.0"
+id = "artifacts/abcpoker"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 19829
+
+[services.development]
+run = "pnpm --filter @workspace/abcpoker run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/abcpoker", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/abcpoker/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "19829"
+BASE_PATH = "/"

@@ -1,0 +1,30 @@
+// Quick quizzes for the Practice page. Same question format as the classes. No badge, just practice.
+const QUIZZES = [
+{ id: 'sayings', name: 'True, or just an old saying?', about: 'Some famous poker advice is right. Some of it will cost you money.', qs: [
+ { v: '“Don’t chase a flush when there’s a pair on the board.”', q: 'True, or just an old saying?', o: ['Mostly true', 'False'], e: 'Someone may already have a full house, or could make one with the same card that makes your flush.' },
+ { v: '“After you win a pot, always play the next hand.”', q: 'True, or just an old saying?', o: ['False', 'Mostly true'], e: 'The cards don’t know you just won. Every hand starts fresh.' },
+ { v: '“Ace-king is a better hand than aces.”', q: 'True, or just an old saying?', o: ['False', 'Mostly true'], e: 'Aces beat ace-king about 93% of the time.' },
+ { v: '“Once you decide what he has, never change your mind.”', q: 'True, or just an old saying?', o: ['False', 'Mostly true'], e: 'Every bet tells you something new. Good players change their minds all the time.' },
+ { v: '“Never give a free card when you’re ahead and draws are out there.”', q: 'True, or just an old saying?', o: ['Mostly true', 'False'], e: 'Make people pay to chase. A free card is a free chance to beat you.' },
+ { v: '“They call everything here, so you can’t win.”', q: 'True, or just an old saying?', o: ['False', 'Mostly true'], e: 'People who call too much are the easiest to beat. Stop bluffing and bet your good hands bigger.' },
+ { v: '“You have to show a bluff once in a while.”', q: 'True, or just an old saying?', o: ['False', 'Mostly true'], e: 'You never have to show a hand that wasn’t called. Showing gives away information for free.' },
+ { v: '“Position matters more than most people think.”', q: 'True, or just an old saying?', o: ['Mostly true', 'False'], e: 'Acting last helps every hand you play. The same cards can be a fold in one seat and a raise in another.' }] },
+{ id: 'luck', name: 'Good play, or good luck?', about: 'You can play a hand well and lose it. Can you tell the difference?', qs: [
+ { v: 'You went all in with aces. He had kings and hit a third king.', q: 'What was that?', o: ['Good play, bad luck', 'Bad play, bad luck', 'Bad play, good luck', 'Good play, good luck'], e: 'You were about an 80% favorite. For every $100 you each put in, you’d average about $62 profit if you did it all day.' },
+ { v: 'He called a big raise with ten-deuce and made a full house.', q: 'What was that for him?', o: ['Bad play, good luck', 'Good play, good luck', 'Good play, bad luck', 'Bad play, bad luck'], e: 'Ten-two really did win the last hand of the world championship in both 1976 and 1977. It’s still a fold.' },
+ { v: 'You’re an 80% favorite five times in one night.', q: 'How often will you lose at least one of them?', o: ['About 67% of the time', 'About 20% of the time', 'About 5% of the time', 'Never'], e: 'Losing one out of five is what’s supposed to happen.' },
+ { v: 'You’re an 80% favorite twice and lose both.', q: 'How unusual is that?', o: ['It happens about 1 time in 25', 'It’s impossible', 'It happens about 1 time in 1,000', 'It happens half the time'], e: 'It feels like the end of the world. If you play often, it will happen to you several times a year.' },
+ { v: 'You called every bet with a weak ace and lost to a better one.', q: 'Was that bad luck?', o: ['No. Think about whether to play it next time', 'Yes, just bad luck', 'Yes, he got lucky', 'It’s impossible to know'], e: 'Here’s the test: if you switched cards, would he have lost as much as you did? If not, look at your play.' },
+ { v: 'You folded a flush draw to a big bet. The next card would have made it.', q: 'Was the fold wrong?', o: ['No. The price was bad, and the result doesn’t change that', 'Yes, always call with draws', 'Yes, you could have won', 'Only if you were losing'], e: 'You’d hit about 1 time in 5. The other four times, you’d have paid for nothing.' },
+ { v: 'He shows you a bluff after you fold.', q: 'Did you make a mistake?', o: ['Not necessarily. One hand doesn’t tell you', 'Yes, always', 'Yes, call him next time no matter what', 'No, he’s lying'], e: 'If he usually has it when he bets like that, folding was right, even this time.' },
+ { v: 'You had a winning night playing almost every hand.', q: 'What should you do next time?', o: ['Play your normal hands', 'Play every hand again', 'Move up to bigger stakes', 'Never play again'], e: 'Luck can hide mistakes, too. Over many nights, playing everything loses money.' }] },
+{ id: 'reason', name: 'Is that a reason?', about: 'Things people really say before they call. Which ones make sense?', qs: [
+ { v: '“I haven’t won a hand in an hour.”', q: 'Is that a reason to call?', o: ['No', 'Yes'], e: 'The deck has no memory. An hour without a hand is normal.' },
+ { v: '“There’s $100 in the pot and it’s only $15 to me, and I have a flush draw.”', q: 'Is that a reason to call?', o: ['Yes', 'No'], e: 'You pay $15 for a final pot of $115, so you need to win about 13% of the time. You’ll hit about 19%.' },
+ { v: '“I want to see if he’s bluffing.”', q: 'Is that a reason to call?', o: ['No', 'Yes'], e: 'Curiosity gets expensive. Ask how often he’s bluffing and how often you need to be right.' },
+ { v: '“I already have $80 in there.”', q: 'Is that a reason to call?', o: ['No', 'Yes'], e: 'It’s gone. Only the new bet and your chances matter.' },
+ { v: '“He bets like this with anything, and I have top pair.”', q: 'Is that a reason to call?', o: ['Yes', 'No'], e: 'You’ve seen what he does and you have a real hand. That’s exactly how to decide.' },
+ { v: '“They’re my favorite cards.”', q: 'Is that a reason to call?', o: ['No', 'Yes'], e: 'Everybody has a favorite hand. It wins as often as it does for anyone else.' },
+ { v: '“He’s been picking on me.”', q: 'Is that a reason to call?', o: ['No', 'Yes'], e: 'Forget him and wait for a good hand. Then let him keep betting.' },
+ { v: '“I act last, and he checks when he’s weak.”', q: 'Is that a reason to stay in a cheap pot?', o: ['Yes', 'No'], e: 'You’ll see what he does before you decide, and you know what his check means.' }] }
+];

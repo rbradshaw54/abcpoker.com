@@ -1,0 +1,48 @@
+// abcPoker's tables. The API server also creates them on first start
+// (artifacts/api-server/src/routes/abcpoker.js), so keep the two in step.
+import { boolean, customType, foreignKey, index, integer, jsonb, pgTable, serial, text, timestamp, unique } from "drizzle-orm/pg-core";
+
+const bytea = customType<{ data: Buffer }>({ dataType: () => "bytea" });
+const createdAt = () => timestamp("created_at", { withTimezone: true }).notNull().defaultNow();
+const expiresAt = () => timestamp("expires_at", { withTimezone: true }).notNull();
+
+export const usersTable = pgTable("users", {
+  id: serial("id").primaryKey(),
+  name: text("name").notNull(),
+  email: text("email").notNull(),
+  password: text("password").notNull(),
+  progress: jsonb("progress").notNull().default({ passed: {}, stories: {}, tests: [] }),
+  createdAt: createdAt(),
+  owner: boolean("owner").notNull().default(false),
+}, (t) => [unique("users_email_key").on(t.email)]);
+
+export const sessionsTable = pgTable("sessions", {
+  id: text("id").primaryKey(),
+  userId: integer("user_id").notNull(),
+  expiresAt: expiresAt(),
+}, (t) => [foreignKey({ name: "sessions_user_id_fkey", columns: [t.userId], foreignColumns: [usersTable.id] }).onDelete("cascade")]);
+
+export const resetsTable = pgTable("resets", {
+  id: text("id").primaryKey(),
+  userId: integer("user_id").notNull(),
+  expiresAt: expiresAt(),
+}, (t) => [foreignKey({ name: "resets_user_id_fkey", columns: [t.userId], foreignColumns: [usersTable.id] }).onDelete("cascade")]);
+
+export const notesTable = pgTable("notes", {
+  id: serial("id").primaryKey(),
+  userId: integer("user_id").notNull(),
+  data: jsonb("data").notNull(),
+  createdAt: createdAt(),
+}, (t) => [
+  index("notes_user").on(t.userId),
+  foreignKey({ name: "notes_user_id_fkey", columns: [t.userId], foreignColumns: [usersTable.id] }).onDelete("cascade"),
+]);
+
+export const extrasTable = pgTable("extras", {
+  id: serial("id").primaryKey(),
+  kind: text("kind").notNull(),
+  data: jsonb("data").notNull(),
+  live: boolean("live").notNull().default(false),
+  photo: bytea("photo"),
+  createdAt: createdAt(),
+});

@@ -1,0 +1,49 @@
+# abcPoker
+
+A plain-English No Limit Hold'em learning site with member accounts and an owner page. Owner: Randy.
+
+## Run & Operate
+
+- `pnpm --filter @workspace/api-server run dev` — run the API server (port 5000)
+- `pnpm run typecheck` — full typecheck across all packages
+- `pnpm run build` — typecheck + build all packages
+- `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from the OpenAPI spec
+- `pnpm --filter @workspace/db run push` — push DB schema changes (dev only)
+- Required env: `DATABASE_URL` — Postgres connection string
+
+## Stack
+
+- pnpm workspaces, Node.js 24, TypeScript 5.9
+- API: Express 5
+- DB: PostgreSQL + Drizzle ORM
+- Validation: Zod (`zod/v4`), `drizzle-zod`
+- API codegen: Orval (from OpenAPI spec)
+- Build: esbuild (CJS bundle)
+
+## Where things live
+
+- Read `artifacts/abcpoker/PROJECT_INFO.md` before changing anything (content rules; its file paths are from the original ZIP).
+- Pages and content: `artifacts/abcpoker/public/` (plain HTML/CSS/JS)
+- Server: `artifacts/api-server/src/routes/abcpoker.js`; tables mirrored in `lib/db/src/schema/index.ts`
+- Requirements, roadmap and ideas: `documents/abcPoker_Master_Requirements_List.pdf`
+
+## Architecture decisions
+
+- The finished site was ported as is: no framework, no redesign. It does not use the OpenAPI codegen.
+
+## Product
+
+Level test, classes, practice games, poker terms, hand stories, private notebook, owner page.
+
+## User preferences
+
+- Don't redesign or rewrite poker content. Build roadmap items or ideas only when asked for by name.
+- No play-against-the-computer mode, real-money play, or betting links.
+
+## Gotchas
+
+_Populate as you build — sharp edges, "always run X before Y" rules._
+
+## Pointers
+
+- See the `pnpm-workspace` skill for workspace structure, TypeScript setup, and package details
