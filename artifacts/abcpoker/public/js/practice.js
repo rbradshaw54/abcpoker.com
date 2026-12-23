@@ -34,6 +34,7 @@ acts['pad-suit'] = s => {
 pages.practice = () => {
   const lv = getX('drill', { lv: 0 }).lv;
   render(felt('<h1>Practice</h1><p class="big">Short games you can play for two minutes or twenty, and a few tools to use before and after you play.</p>') + `<section class="in pad list">
+  <h2>Your weak spots</h2>${row('weak', 'Weak-spot review', 'The questions you’ve missed, brought back until you have them.')}
   <h2>Before the flop</h2>${row('chart', 'Starting-hand chart', 'Tap a seat and what happened, and see what to do with every hand.')}${row('drill', 'Play or fold?', 'Learn the chart one sentence at a time. The ones you miss come back.', lv ? `Step ${Math.min(lv + 1, 8)} of 8` : '')}${row('quiz-family', 'What family is this hand in?', 'Big pair, small pair, high cards or junk? Know what your hand is for.')}
   <h2>The numbers, made easy</h2>${row('guess', 'Guess the odds', 'Two hands face off. How often does yours win?')}${row('quiz-pot', 'What’s in the pot?', 'Count the pot the way you’ll have to at the table.')}${row('ahead', 'Who’s ahead? And is the call worth it?', 'Put in the cards or the bet and get the answer.')}${row('odds', 'How often does that happen?', 'Aces, flushes, sets and more, in plain numbers.')}
   <h2>Reading hands and people</h2>${row('could', 'What could he have?', 'Cross off what doesn’t fit and see what’s left.')}${row('flop', 'What should I do on this flop?', 'Six quick answers, one suggestion, and the reason.')}${row('watch', 'Watch the table', 'Ten things happen. What did you notice?')}
@@ -78,6 +79,8 @@ let Run = null; // { id, title, qs, queue, learn, right, missed, end(), again }
 const start = o => { Run = { queue: o.qs.map((_, i) => i), done: 0, right: 0, missed: 0, pick: null, ...o }; nextQ(); };
 const nextQ = () => { Run.x = Run.qs[Run.queue[0]]; Run.order = shuffled(Run.x); Run.pick = null; };
 App.running = page => Run && Run.page === page && !Run.over;
+App.startRun = o => start(o);
+App.drawRun = () => drawRun();
 App.runPick = j => {
   if (Run.pick != null) return; Run.pick = j;
   const first = !Run.x.seen; Run.x.seen = true; if (j === 0) { if (first) Run.right++; } else if (first) Run.missed++;
@@ -93,7 +96,7 @@ acts['run-next'] = () => {
 acts['run-again'] = () => { Run.again(); drawRun(); top(); };
 function drawRun() {
   const n = Run.qs.length;
-  if (Run.over) return render(felt(`${back()}<h1>${Run.won || `${Run.right} of ${n} right the first time`}</h1><p class="big">${Run.word ? Run.word() : Run.right === n ? 'You didn’t miss one.' : Run.learn ? 'You missed a few, and you got every one of them in the end.' : 'Go again and see if you can beat it.'}</p><div class="nav"><button class="btn go" data-act="run-again">${Run.next || 'Play again'}</button><a class="btn" href="#practice">All practice</a></div>`), Run.title);
+  if (Run.over) return render(felt(`${back()}<h1>${Run.won || `${Run.right} of ${n} right the first time`}</h1><p class="big">${Run.word ? Run.word() : Run.right === n ? 'You didn’t miss one.' : Run.learn ? 'You missed a few, and you got every one of them in the end.' : 'Go again and see if you can beat it.'}</p><div class="nav"><button class="btn go" data-act="${Run.act || 'run-again'}">${Run.next || 'Play again'}</button><a class="btn" href="#practice">All practice</a></div>`), Run.title);
   const x = Run.x;
   render(felt(`<div><div style="margin-bottom:6px">${Run.title.replace(/[?!.]$/, m => m === '.' ? '' : m)} ${Run.done} of ${n} done</div><div class="bar"><i style="width:${Run.done / n * 100}%"></i></div></div>${spot(x)}`) + `<section class="in pad">${x.photo ? `<img class="photo" src="${x.photo}" alt="">` : ''}<h2>${x.q}</h2>${optionList(x, Run.order, Run.pick)}<div id="why" role="status">${Run.pick == null ? '' : `<div class="say-why stack"><h3>${Run.pick === 0 ? 'Right' : 'Not quite'}</h3><p class="big">${x.e}</p>${Run.learn && Run.pick ? '<p class="soft">You’ll see this one again in a minute.</p>' : ''}</div>`}</div>${Run.pick == null ? '' : '<div class="nav"><button class="btn go" id="rn" data-act="run-next">Next</button></div>'}</section>`, Run.title);
 }

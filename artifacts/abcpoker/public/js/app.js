@@ -56,7 +56,7 @@ const phName = p => p.n === 4 ? p.name : `Phase ${p.n}: ${p.name}`;
 // ---------- shared pieces ----------
 function render(html, title) { $('app').innerHTML = html; document.title = title ? `${title} | ${NAME}` : NAME; }
 function top() { scrollTo(0, 0); const h = document.querySelector('main h1'); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } }
-const PRACTICE = ['practice', 'chart', 'drill', 'quiz', 'guess', 'odds', 'ahead', 'could', 'flop', 'bluff', 'gear', 'ready', 'watch', 'cards'], MINE = ['game', 'progress', 'notes', 'tonight', 'plan', 'goal', 'badnight'];
+const PRACTICE = ['weak', 'practice', 'chart', 'drill', 'quiz', 'guess', 'odds', 'ahead', 'could', 'flop', 'bluff', 'gear', 'ready', 'watch', 'cards'], MINE = ['game', 'progress', 'notes', 'tonight', 'plan', 'goal', 'badnight'];
 const isAdmin = () => !!(user && user.owner), LOGOUT = '<button type="button" id="navout">Log out</button>', ADMIN_PAGES = ['admin', 'owner', 'review', 'about', 'reset'];
 function nav() {
   const h = location.hash.slice(1) || 'home', on = (...k) => k.some(x => h === x || h.startsWith(x + '-')) ? 'aria-current="page"' : '';
@@ -94,7 +94,8 @@ function home() {
   const hero = user || t || Object.keys(P.passed).length
     ? `<div class="stack"><h1>${user ? `Welcome back, ${esc(user.name)}` : 'Welcome back'}</h1>${n ? `<p class="big">${t ? `Your level is ${LEVELS[levelOf(t.n)][0]}. ` : ''}Your next class is “${n.name}.”</p><div class="nav"><a class="btn go" href="#class-${n.id}">Start the class</a>${t ? '' : '<a class="btn" href="#test">Take the level test</a>'}</div>` : '<p class="big">You’ve passed every class. Take the test again and see how far you’ve come.</p><div class="nav"><a class="btn go" href="#test">Take the level test</a></div>'}</div>`
     : `<div class="stack"><h1>Learn poker by playing hands, not reading about them</h1><p class="big">No Limit Hold’em in plain English. Find your level, practice in 10-minute classes, and finally follow what everyone at the table is saying.</p><div class="nav"><a class="btn go" href="#test">Find my level</a><a class="btn" href="#class-${CLASSES[0].id}">I’m brand new</a></div></div>`;
-  render(`<section class="felt"><div class="in hero">${hero}<div><p style="font-weight:700">Try one: everyone has folded to you on the button.</p><div style="margin:12px 0">${cards(x.me)}</div>${optionList(x, heroOrder, heroPick)}<p role="status" style="margin-top:12px;min-height:54px">${heroPick == null ? '' : (heroPick === 0 ? '<b>Right.</b> ' : '<b>Not quite.</b> ') + x.e}</p></div></div></section>
+  const weak = user && App.weakCount ? App.weakCount() : 0;
+  render(`<section class="felt"><div class="in hero">${weak ? hero.replace(/<\/div>$/, `<p><a href="#weak">Review my weak spots (${weak})</a></p></div>`) : hero}<div><p style="font-weight:700">Try one: everyone has folded to you on the button.</p><div style="margin:12px 0">${cards(x.me)}</div>${optionList(x, heroOrder, heroPick)}<p role="status" style="margin-top:12px;min-height:54px">${heroPick == null ? '' : (heroPick === 0 ? '<b>Right.</b> ' : '<b>Not quite.</b> ') + x.e}</p></div></div></section>
   <section class="in pad"><div class="path">
    <div><h2>Take the level test</h2><p>20 questions, about 10 minutes. You’ll see your level and your weak spot, and you’ll start in the right place.</p><a href="#test">Take the test</a></div>
    <div><h2>Practice in classes</h2><p>You play a hand first, then find out why. Any hand you miss comes back. Pass the check and earn a badge.</p><a href="#classes">See all ${CLASSES.length} classes</a></div>
@@ -142,6 +143,7 @@ function drawClass() {
 function classPick(j) {
   if (L.pick != null) return;
   L.pick = j; L.first = !L.idea; L.idea = true;
+  if (App.note) App.note(L.x, j === 0, L.c.id);
   if (L.stage === 'check' && j === 0) L.right++;
   if (L.stage === 'prac' && j) L.missed++;
   drawClass(); $('next').focus({ preventScroll: true }); $('why').scrollIntoView({ block: 'nearest' });
@@ -183,6 +185,7 @@ function testAnswer(v) {
     const right = TEST.map((_, i) => T.ans[i] === 0), last = P.tests[P.tests.length - 1];
     T.r = { at: Date.now(), n: right.filter(Boolean).length, ar: AREAS.map((_, a) => TEST.filter((x, i) => x.a === a && right[i]).length), yrs: T.yrs }; T.prev = last ? last.n : null;
     P.tests = [...P.tests, T.r]; save();
+    if (App.note) TEST.forEach((x, i) => App.note(x, right[i]));
   }
   test(); top();
 }
@@ -300,7 +303,7 @@ function route() {
 }
 document.addEventListener('submit', submit);
 document.addEventListener('input', e => { if (e.target.id === 'tq') { tq = e.target.value; listTerms(); } });
-Object.assign(App, { $, esc, card, cards, chip, ring, spot, optionList, shuffled, render, top, toast, api, go, nav, getX, setX, NAME, LEVELS, levelOf, phName, classCount: () => [Object.keys(P.passed).filter(k => CLASSES.some(c => c.id === k)).length, CLASSES.length] });
+Object.assign(App, { genTalk, AREAS, AREA_CLASS, $, esc, card, cards, chip, ring, spot, optionList, shuffled, render, top, toast, api, go, nav, getX, setX, NAME, LEVELS, levelOf, phName, classCount: () => [Object.keys(P.passed).filter(k => CLASSES.some(c => c.id === k)).length, CLASSES.length] });
 Object.defineProperties(App, { user: { get: () => user, set: u => { user = u; } }, server: { get: () => server }, P: { get: () => P } }); // live values, not copies
 $('app').addEventListener('click', async e => {
   const b = e.target.closest('button'); if (!b) return;

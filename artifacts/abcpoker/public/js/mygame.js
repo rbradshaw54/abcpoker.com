@@ -7,11 +7,12 @@ const day = t => new Date(t).toLocaleDateString('en-US', { month: 'short', day: 
 const needAccount = (what) => App.server && !App.user ? (render(felt(`<h1>${what}</h1><p class="big">Create a free account so this is saved and only you can see it.</p><div class="nav"><a class="btn go" href="#signup">Create an account</a><a class="btn" href="#signin">Log in</a></div>`), what), true) : false;
 
 // ---------- hub ----------
+App.needAccount = title => needAccount(title);
 pages.game = () => {
   if (needAccount('My game')) return;
   const [n, of] = App.classCount(), t = App.P.tests, g = goalNow();
   render(felt(`<h1>My game</h1><p class="big">${n} of ${of} classes passed.${t.length ? ` Your level: ${App.LEVELS[App.levelOf(t[t.length - 1].n)][0]}.` : ''}${g ? ` This week: ${g.name.toLowerCase()}.` : ''}</p>`) + `<section class="in pad list">
-  ${row('goal', 'My one thing this week', 'Pick one skill, practice it here, then try it at the table.', g ? 'Set' : '')}${row('tonight', 'Tonight', 'Tap once for every hand you play. Most people are surprised.')}${row('notes', 'My hands', 'A private notebook for hands, players and lessons.')}${row('plan', 'My game plan', 'Write it before you sit down. It’s hard to think clearly ten hours in.')}${row('badnight', 'After a bad night', 'Read this before you play again.')}${row('progress', 'My badges and scores', App.user ? 'Your badges, test scores and account.' : 'Your badges and test scores.')}</section>`, 'My game');
+  ${row('weak', 'My weak spots', 'Review what you’ve missed in classes and the level test.', App.weakCount && App.weakCount() ? `${App.weakCount()} to review` : '')}${row('goal', 'My one thing this week', 'Pick one skill, practice it here, then try it at the table.', g ? 'Set' : '')}${row('tonight', 'Tonight', 'Tap once for every hand you play. Most people are surprised.')}${row('notes', 'My hands', 'A private notebook for hands, players and lessons.')}${row('plan', 'My game plan', 'Write it before you sit down. It’s hard to think clearly ten hours in.')}${row('badnight', 'After a bad night', 'Read this before you play again.')}${row('progress', 'My badges and scores', App.user ? 'Your badges, test scores and account.' : 'Your badges and test scores.')}</section>`, 'My game');
 };
 
 // ---------- one thing this week ----------

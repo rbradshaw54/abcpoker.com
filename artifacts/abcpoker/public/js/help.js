@@ -76,7 +76,7 @@ function tappable(node) {
   const page = location.hash.slice(1).split('-')[0], el = node.parentElement;
   if (!el || el.closest(NO_TAP) || ['terms', 'admin', 'owner', 'review', 'signin', 'signup'].includes(page)) return false;
   // Never give away an answer: tests and badge checks stay plain until the answer is showing.
-  const quiz = page === 'test' && $('skip') || location.hash === '#class-talk' || /Badge check/.test($('app').textContent) || page === 'quiz';
+  const quiz = page === 'test' && $('skip') || location.hash === '#class-talk' || /Badge check/.test($('app').textContent) || page === 'quiz' || page === 'weak';
   return !quiz || !!el.closest('.say-why');
 }
 function mark() {
