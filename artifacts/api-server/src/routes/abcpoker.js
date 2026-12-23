@@ -152,7 +152,7 @@ router.delete('/me', wrap(async (req, res) => {
 // ---------- forgotten passwords (needs RESEND_API_KEY, MAIL_FROM and APP_URL) ----------
 const mailReady = () => process.env.RESEND_API_KEY && process.env.MAIL_FROM && process.env.APP_URL;
 router.post('/forgot', wrap(async (req, res) => {
-  if (!mailReady()) return res.status(503).json({ error: 'Password emails aren’t turned on yet. Please contact the site owner.' });
+  if (!mailReady()) return res.status(503).json({ error: 'Password emails aren’t turned on yet. Please contact the site admin.' });
   const email = emailOf(req.body.email);
   if (tooMany('fg:' + req.ip, 10, 60) || tooMany('fg:' + email, 3, 60)) return res.status(429).json({ error: 'Too many tries. Please wait an hour.' });
   res.json({ ok: true }); // same reply whether or not the account exists
@@ -197,7 +197,7 @@ router.post('/notes', member(async (req, res, u) => {
 router.delete('/notes/:id', member(async (req, res, u) => { await db.query('DELETE FROM notes WHERE id = $1 AND user_id = $2', [idOf(req), u.id]); res.json({ ok: true }); }));
 
 // ---------- the owner's page: new hands, tips and terms, added without touching code ----------
-const owner = fn => member(async (req, res, u) => u.owner ? fn(req, res, u) : res.status(403).json({ error: 'Only the site owner can do that.' }));
+const owner = fn => member(async (req, res, u) => u.owner ? fn(req, res, u) : res.status(403).json({ error: 'Only the site admin can do that.' }));
 router.post('/owner', member(async (req, res, u) => {
   const code = process.env.OWNER_CODE || '';
   if (code.length < 10) return res.status(503).json({ error: 'Set a secret called OWNER_CODE (at least 10 characters) in Replit first.' });

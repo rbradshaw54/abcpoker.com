@@ -56,7 +56,7 @@ const PRACTICE = ['practice', 'chart', 'drill', 'quiz', 'guess', 'odds', 'ahead'
 function nav() {
   const h = location.hash.slice(1) || 'home', on = (...k) => k.some(x => h === x || h.startsWith(x + '-')) ? 'aria-current="page"' : '';
   $('nav').innerHTML = `<a href="#classes" ${on('classes', 'class')}>Classes</a><a href="#practice" ${on(...PRACTICE)}>Practice</a><a href="#stories" ${on('stories', 'story')}>Hand stories</a><a href="#terms" ${on('terms')}>Poker terms</a><a href="#game" ${on(...MINE)}>My game</a>` +
-    (user && user.owner || !server ? `<a href="#owner" ${on('owner', 'review')}>Owner</a>` : '') + (user || !server ? '' : `<a href="#signin" ${on('signin', 'signup')}>Sign in</a>`);
+    (user && user.owner || !server ? `<a href="#admin" ${on('admin', 'owner', 'review')}>Admin</a>` : '') + (user || !server ? '' : `<a href="#signin" ${on('signin', 'signup')}>Sign in</a>`);
 }
 const SEATS = ['UTG', 'U1', 'U2', 'LJ', 'HJ', 'CO', 'BTN', 'SB', 'BB'], SEAT_LABEL = { UTG: '1st', SB: 'SB', BB: 'BB', BTN: '' };
 function ring(s) {

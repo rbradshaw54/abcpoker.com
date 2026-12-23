@@ -49,15 +49,16 @@ pages.new = id => {
 let D = { kind: 'hand' }, otab = 'add', editing = 0, photo, said = '';
 const HELP = { hand: 'A hand becomes a question. It shows up under “New from the table,” and in a class if you pick one.', tip: 'A short post in your own words. It goes on the home page under “New on the site.”', term: 'A word or saying you heard. It goes right into the word list.', idea: 'A private place to park something you want to use later: a note, a link or a photo. Nobody else can see it.' };
 pages.owner = async () => {
-  if (App.server && !App.user) return render(felt('<h1>Owner’s page</h1><p class="big">Sign in first. Then enter your owner code once.</p><div class="nav"><a class="btn go" href="#signin">Sign in</a><a class="btn" href="#signup">Create an account</a></div>'), 'Owner');
-  if (App.server && !App.user.owner) return render(felt('<h1>Owner’s page</h1><p class="big">Enter the owner code. You only have to do this once for each account.</p>') + '<section class="in pad"><form id="fcode"><label>Owner code<input id="oc" type="password" autocomplete="off" required></label><p class="err" role="alert"></p><button class="btn go">Unlock</button></form><p class="soft" style="margin-top:16px">The code is the OWNER_CODE secret you set in Replit.</p></section>', 'Owner');
+  if (App.server && !App.user) return render(felt('<h1>Admin page</h1><p class="big">Sign in first. Then enter your admin code once.</p><div class="nav"><a class="btn go" href="#signin">Sign in</a><a class="btn" href="#signup">Create an account</a></div>'), 'Admin');
+  if (App.server && !App.user.owner) return render(felt('<h1>Admin page</h1><p class="big">Enter the admin code. You only have to do this once for each account.</p>') + '<section class="in pad"><form id="fcode"><label>Admin code<input id="oc" type="password" autocomplete="off" required></label><p class="err" role="alert"></p><button class="btn go">Unlock</button></form><p class="soft" style="margin-top:16px">The admin code is the secret named OWNER_CODE in Replit.</p></section>', 'Admin');
   if (App.server && !loadedAll) await App.loadExtras(true);
-  if (!/^#owner/.test(location.hash)) return;
+  if (!/^#(admin|owner)/.test(location.hash)) return;
   const tabs = [['add', editing ? 'Change this one' : 'Add something new'], ['list', `Everything I’ve added (${items.length})`], ...(App.server ? [['stats', 'Members']] : []), ['review', 'Check every answer']];
-  render(felt(`<h1>Owner’s page</h1><p class="big">Learned something at the table or saw something good online? Add it here.</p>${App.server ? '' : '<p>This is the preview, so what you add stays in this browser only. On the real site it goes live for everyone.</p>'}${pills('o-tab', tabs, otab, 'Owner pages')}`) + `<section class="in pad">${said ? `<p class="said" role="status">${said}</p>` : ''}<div id="obody"></div></section>`, 'Owner');
+  render(felt(`<h1>Admin page</h1><p class="big">Learned something at the table or saw something good online? Add it here.</p>${App.server ? '' : '<p>This is the preview, so what you add stays in this browser only. On the real site it goes live for everyone.</p>'}${pills('o-tab', tabs, otab, 'Admin pages')}`) + `<section class="in pad">${said ? `<p class="said" role="status">${said}</p>` : ''}<div id="obody"></div></section>`, 'Admin');
   said = '';
   if (otab === 'list') drawList(); else if (otab === 'stats') drawStats(); else drawAdd();
 };
+pages.admin = pages.owner; // "#owner" still works too
 acts['o-tab'] = v => { if (v === 'review') return App.go('review'); otab = v; if (v === 'add' && !editing) { D = { kind: D.kind }; photo = undefined; } pages.owner(); };
 acts['form-fcode'] = async f => { const r = await api('POST', 'owner', { code: $('oc').value }); if (r.error) return f.querySelector('.err').textContent = r.error; App.user = r.user; App.nav(); pages.owner(); };
 
@@ -125,10 +126,10 @@ async function drawStats() {
 
 // ---------- every question with its answer, for whoever checks the poker ----------
 pages.review = () => {
-  if (App.server && !(App.user && App.user.owner)) return App.go('owner');
+  if (App.server && !(App.user && App.user.owner)) return App.go('admin');
   const show = c => sp(c).map(Poker.show).join(' '), Q = (x, i) => `<div class="a"><p><b>${i + 1}. ${x.v}</b> ${x.s && x.s.y !== 'watch' ? `[${(Chart.SEAT.find(s => s[0] === x.s.y) || [])[1]}${Object.entries(x.s.a).map(([k, v]) => `; ${(Chart.SEAT.find(s => s[0] === k) || [])[1].toLowerCase()}: ${v.toLowerCase()}`).join('')}]` : ''} ${x.me ? `Hand: ${show(x.me)}.` : ''} ${x.opp ? `His: ${show(x.opp)}.` : ''} ${x.bd ? `Board: ${show(x.bd)}.` : ''} ${x.q}</p><p class="ok">${x.o[0]}</p><p class="soft">Not: ${x.o.slice(1).join(' / ')}</p><p>${x.e}</p></div>`;
   const seats = Chart.SEAT, S = (k, s, a) => Chart.ALL.filter(h => Chart.act(k, s, h) === a).join(' ');
-  render(`<div class="noprint">${felt(back('owner', 'Owner’s page') + '<h1>Check every answer</h1><p class="big">Everything in one place for the strong player who’s checking the poker. Print it, or read it together on the screen.</p><div class="nav"><button class="btn" data-act="print">Print all of it</button></div>')}</div><section class="in pad"><h2>Level test</h2>${TEST.map(Q).join('')}${CLASSES.filter(c => c.qs).map(c => `<h2 style="margin-top:32px">${c.name}</h2><p>${c.idea}</p>${c.qs.map(Q).join('')}`).join('')}${QUIZZES.map(z => `<h2 style="margin-top:32px">${z.name}</h2>${z.qs.map(Q).join('')}`).join('')}
+  render(`<div class="noprint">${felt(back('admin', 'Admin page') + '<h1>Check every answer</h1><p class="big">Everything in one place for the strong player who’s checking the poker. Print it, or read it together on the screen.</p><div class="nav"><button class="btn" data-act="print">Print all of it</button></div>')}</div><section class="in pad"><h2>Level test</h2>${TEST.map(Q).join('')}${CLASSES.filter(c => c.qs).map(c => `<h2 style="margin-top:32px">${c.name}</h2><p>${c.idea}</p>${c.qs.map(Q).join('')}`).join('')}${QUIZZES.map(z => `<h2 style="margin-top:32px">${z.name}</h2>${z.qs.map(Q).join('')}`).join('')}
   <h2 style="margin-top:32px">The starting-hand chart</h2>${seats.map(([k, n]) => `<h3 style="margin-top:18px">${n}</h3>${Chart.SIT.filter(([s]) => Chart.possible(k, s)).map(([s, t]) => `<p><b>${t}:</b> raise ${S(k, s, 'R') || 'nothing'}${S(k, s, 'C') ? `; call ${S(k, s, 'C')}` : ''}</p>`).join('')}`).join('')}</section>`, 'Check every answer');
 };
 }
