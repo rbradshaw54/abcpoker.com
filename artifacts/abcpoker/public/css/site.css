@@ -163,3 +163,8 @@ form.wide{max-width:680px}select{font:inherit;color:inherit;font-weight:400;widt
 .foot .linkish{padding:4px 0 4px 14px}
 .print{display:none}
 @media print{.head,.foot,.note,.noprint{display:none!important}.print{display:block}body{background:#fff;color:#000;font-size:13pt}.six th,.six td{font-size:13pt;border-color:#999}.print h1{font-size:26pt}.print h2{margin-top:18pt}.pad{padding:0}.a{break-inside:avoid}}
+/* admin: users, activity log, numbers */
+.tiles{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));margin-top:12px}.tiles>div{border:2px solid var(--line);border-radius:8px;padding:12px 14px}.tiles b{display:block;font:700 34px/1.1 "Zilla Slab",Georgia,serif}
+.picks{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}.picks label{margin:0;min-width:140px}
+.temp{border:2px solid var(--good);border-radius:8px;padding:14px;margin:16px 0}.temp code{font-size:22px;user-select:all;overflow-wrap:anywhere}
+.log td,.log th{text-align:left;vertical-align:top}

@@ -13,7 +13,11 @@ export const usersTable = pgTable("users", {
   password: text("password").notNull(),
   progress: jsonb("progress").notNull().default({ passed: {}, stories: {}, tests: [] }),
   createdAt: createdAt(),
-  owner: boolean("owner").notNull().default(false),
+  owner: boolean("owner").notNull().default(false), // true = admin
+  status: text("status").notNull().default("active"), // active, disabled or banned
+  plan: text("plan").notNull().default("free"), // free, monthly or annual
+  mustChange: boolean("must_change").notNull().default(false),
+  lastLoginAt: timestamp("last_login_at", { withTimezone: true }),
 }, (t) => [unique("users_email_key").on(t.email)]);
 
 export const sessionsTable = pgTable("sessions", {
@@ -45,4 +49,15 @@ export const extrasTable = pgTable("extras", {
   live: boolean("live").notNull().default(false),
   photo: bytea("photo"),
   createdAt: createdAt(),
+});
+
+export const auditLogTable = pgTable("audit_log", {
+  id: serial("id").primaryKey(),
+  at: timestamp("at", { withTimezone: true }).notNull().defaultNow(),
+  actorId: integer("actor_id"),
+  actor: text("actor").notNull().default(""),
+  action: text("action").notNull(),
+  targetId: integer("target_id"),
+  target: text("target").notNull().default(""),
+  detail: text("detail").notNull().default(""),
 });

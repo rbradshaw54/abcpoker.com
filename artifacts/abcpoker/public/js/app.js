@@ -61,7 +61,7 @@ const isAdmin = () => !!(user && user.owner), LOGOUT = '<button type="button" id
 function nav() {
   const h = location.hash.slice(1) || 'home', on = (...k) => k.some(x => h === x || h.startsWith(x + '-')) ? 'aria-current="page"' : '';
   // The admin account gets the admin tools only. Members get the learning menu.
-  if (isAdmin()) return void ($('nav').innerHTML = LOGOUT);
+  if (isAdmin() || (user && user.mustChange)) return void ($('nav').innerHTML = LOGOUT);
   $('nav').innerHTML = `<a href="#classes" ${on('classes', 'class')}>Classes</a><a href="#practice" ${on(...PRACTICE)}>Practice</a><a href="#stories" ${on('stories', 'story')}>Hand stories</a><a href="#terms" ${on('terms')}>Poker terms</a><a href="#game" ${on(...MINE)}>My game</a>` +
     (user ? LOGOUT : server ? `<a href="#signin" ${on('signin', 'signup')}>Log in</a>` : '');
 }
@@ -282,7 +282,7 @@ async function submit(e) {
   b.disabled = false;
   if (r.error) return err.textContent = r.error;
   if (k === 'forgot') { f.outerHTML = '<p class="big">If that email has an account, a link is on its way. It works for one hour.</p>'; return; }
-  await signedIn(r); go(Object.keys(P.passed).length || P.tests.length ? 'classes' : 'home');
+  await signedIn(r); if (r.user.mustChange) return route(); go(Object.keys(P.passed).length || P.tests.length ? 'classes' : 'home');
 }
 function leave() { user = null; P = fresh(); writeLocal(null); L = T = S = null; if (App.forget) App.forget(); go('home'); }
 
@@ -290,6 +290,7 @@ function leave() { user = null; P = fresh(); writeLocal(null); L = T = S = null;
 function go(h) { if (location.hash === '#' + h) route(); else location.hash = h; }
 function route() {
   const h = location.hash.slice(1) || 'home', [a, ...rest] = h.split('-'), b = rest.join('-');
+  if (user && user.mustChange && App.mustChange) { nav(); return App.mustChange(); }
   if (isAdmin() && !ADMIN_PAGES.includes(a)) return location.replace('#admin');
   nav(); if (route.was !== h) toast(''); route.was = h;
   if (a === 'class') classPage(b); else if (a === 'story') storyPage(b);

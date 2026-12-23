@@ -53,13 +53,13 @@ pages.owner = async () => {
   if (App.server && !App.user.owner) return render(felt('<h1>Admin page</h1><p class="big">Enter the admin code. You only have to do this once for each account.</p>') + '<section class="in pad"><form id="fcode"><label>Admin code<input id="oc" type="password" autocomplete="off" required></label><p class="err" role="alert"></p><button class="btn go">Unlock</button></form><p class="soft" style="margin-top:16px">The admin code is the secret named OWNER_CODE in Replit.</p></section>', 'Admin');
   if (App.server && !loadedAll) await App.loadExtras(true);
   if (!/^#(admin|owner)/.test(location.hash)) return;
-  const tabs = [['add', editing ? 'Change this one' : 'Add something new'], ['list', `Everything I’ve added (${items.length})`], ...(App.server ? [['stats', 'Members']] : []), ['review', 'Check every answer']];
+  const tabs = [['add', editing ? 'Change this one' : 'Add something new'], ['list', `Everything I’ve added (${items.length})`], ...(App.server ? [['users', 'Users'], ['log', 'Activity log'], ['stats', 'Analytics']] : []), ['review', 'Check every answer']];
   render(felt(`<h1>Admin page</h1><p class="big">Learned something at the table or saw something good online? Add it here.</p>${App.server ? '' : '<p>This is the preview, so what you add stays in this browser only. On the real site it goes live for everyone.</p>'}${pills('o-tab', tabs, otab, 'Admin pages')}`) + `<section class="in pad">${said ? `<p class="said" role="status">${said}</p>` : ''}<div id="obody"></div></section>`, 'Admin');
   said = '';
-  if (otab === 'list') drawList(); else if (otab === 'stats') drawStats(); else drawAdd();
+  if (otab === 'list') drawList(); else if (otab === 'stats') drawStats(); else if (otab === 'users') App.drawUsers(); else if (otab === 'log') App.drawLog(); else drawAdd();
 };
 pages.admin = pages.owner; // "#owner" still works too
-acts['o-tab'] = v => { if (v === 'review') return App.go('review'); otab = v; if (v === 'add' && !editing) { D = { kind: D.kind }; photo = undefined; } pages.owner(); };
+acts['o-tab'] = v => { if (v === 'review') return App.go('review'); otab = v; App.tab = v; if (v === 'add' && !editing) { D = { kind: D.kind }; photo = undefined; } pages.owner(); };
 acts['form-fcode'] = async f => { const r = await api('POST', 'owner', { code: $('oc').value }); if (r.error) return f.querySelector('.err').textContent = r.error; App.user = r.user; App.nav(); pages.owner(); };
 
 const field = (id, label, rows, max, ph = '', req = '') => `<label>${label}${rows ? `<textarea id="${id}" rows="${rows}" maxlength="${max}" placeholder="${esc(ph)}" ${req}>${esc(D[id.slice(2)] || '')}</textarea>` : `<input id="${id}" maxlength="${max}" placeholder="${esc(ph)}" value="${esc(D[id.slice(2)] || '')}" ${req}>`}</label>`;
@@ -121,7 +121,10 @@ async function drawStats() {
   $('obody').innerHTML = '<p>Loading…</p>'; const r = await api('GET', 'stats'); if (!$('obody') || otab !== 'stats') return;
   if (r.error) return $('obody').innerHTML = `<p>${esc(r.error)}</p>`;
   const rate = (id, v) => (r.rate.find(x => x.k === id && x.v === v) || { n: 0 }).n;
-  $('obody').innerHTML = `<p class="big"><b>${r.members}</b> member${r.members === 1 ? '' : 's'}, ${r.week} new this week.</p><p class="soft" style="margin-top:6px">After each class, members can say if it was too easy, about right or too hard.</p><div class="scroll"><table class="six"><thead><tr><th>Class</th><th>Passed</th><th>Too easy</th><th>About right</th><th>Too hard</th></tr></thead><tbody>${CLASSES.map(c => `<tr><th scope="row">${c.name}</th><td>${r.passed[c.id] || 0}</td><td>${rate(c.id, '-1')}</td><td>${rate(c.id, '0')}</td><td>${rate(c.id, '1')}</td></tr>`).join('')}</tbody></table></div>`;
+  const tiles = list => `<div class="tiles">${list.map(([n, t]) => `<div><b>${n}</b>${t}</div>`).join('')}</div>`;
+  $('obody').innerHTML = `<h2>Members by plan</h2><p class="soft">Active members, not counting admins. The site doesn’t take payments yet: plans are what you set under Users.</p>${tiles([[r.free, 'Free'], [r.monthly + r.annual, 'Paid'], [r.monthly, 'Paid monthly'], [r.annual, 'Paid yearly']])}
+  <h2 style="margin-top:28px">Accounts</h2>${tiles([[r.members, 'All accounts'], [r.week, 'New in 7 days'], [r.month, 'New in 30 days'], [r.active_week, 'Logged in, last 7 days'], [r.admins, 'Admins'], [r.disabled, 'Disabled'], [r.banned, 'Banned']])}
+  <h2 style="margin-top:28px">Classes</h2><p class="soft" style="margin-top:6px">After each class, members can say if it was too easy, about right or too hard.</p><div class="scroll"><table class="six"><thead><tr><th>Class</th><th>Passed</th><th>Too easy</th><th>About right</th><th>Too hard</th></tr></thead><tbody>${CLASSES.map(c => `<tr><th scope="row">${c.name}</th><td>${r.passed[c.id] || 0}</td><td>${rate(c.id, '-1')}</td><td>${rate(c.id, '0')}</td><td>${rate(c.id, '1')}</td></tr>`).join('')}</tbody></table></div>`;
 }
 
 // ---------- every question with its answer, for whoever checks the poker ----------
