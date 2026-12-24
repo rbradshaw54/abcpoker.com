@@ -11,6 +11,7 @@ globalThis.BADGE_ART = {
   room: p('M5 21V3h14v18M2.5 21h19') + dot(15, 12.5), // a door
   position: c(12, 12, 9.5) + p('M9 7.5h2.5a4.5 4.5 0 0 1 0 9H9Z'), // the dealer button
   start: p('M6 3h12M6 21h12M7.5 3c0 5 4.500 6 4.5 9s-4.500 4-4.500 9M16.500 3c0 5-4.500 6-4.500 9s4.500 4 4.500 9'), // hourglass
+  plan: c(5, 18, 2.5) + c(19, 6, 2.5) + p('M7.5 18H14a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h6.500'), // a route
   flop: box(2, 6, 5.5, 12) + box(9.25, 6, 5.5, 12) + box(16.5, 6, 5.5, 12), // three board cards
   talk: p('M3 4h18v12H11l-5 4.500V16H3Z') + dot(8, 10) + dot(12, 10) + dot(16, 10), // speech bubble
   before: p('M4 12a8 8 0 1 0 2.500-5.800M4 3v4.500h4.500M12 8v4.500l3 2'), // looking back
