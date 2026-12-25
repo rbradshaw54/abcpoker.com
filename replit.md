@@ -37,6 +37,8 @@ Level test, classes, practice games, poker terms, hand stories, private notebook
 
 ## User preferences
 
+- When Randy uploads documents or screenshots, use what is accurate and useful to improve the site without asking first; write it fresh, check the facts, then tell him what was used and what to archive or delete.
+
 - Don't redesign or rewrite poker content. Build roadmap items or ideas only when asked for by name.
 - Say "Admin", not "Owner", in anything people read. Code names and the OWNER_CODE secret stay as they are.
 - The admin account sees only admin tools; members see the learning menu. Menu says Log in / Log out.

@@ -12,6 +12,7 @@ globalThis.BADGE_ART = {
   position: c(12, 12, 9.5) + p('M9 7.5h2.5a4.5 4.5 0 0 1 0 9H9Z'), // the dealer button
   start: p('M6 3h12M6 21h12M7.5 3c0 5 4.500 6 4.5 9s-4.500 4-4.500 9M16.500 3c0 5-4.500 6-4.500 9s4.500 4 4.500 9'), // hourglass
   firstmtt: p('M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4ZM14 7v10'), // an entry ticket
+  blockers: c(12, 12, 9.5) + p('M5.3 5.3l13.4 13.4'), // blocked
   plan: c(5, 18, 2.5) + c(19, 6, 2.5) + p('M7.5 18H14a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h6.500'), // a route
   flop: box(2, 6, 5.5, 12) + box(9.25, 6, 5.5, 12) + box(16.5, 6, 5.5, 12), // three board cards
   talk: p('M3 4h18v12H11l-5 4.500V16H3Z') + dot(8, 10) + dot(12, 10) + dot(16, 10), // speech bubble
