@@ -57,7 +57,7 @@ const phName = p => p.n === 4 ? p.name : `Phase ${p.n}: ${p.name}`;
 function render(html, title) { $('app').innerHTML = html; document.title = title ? `${title} | ${NAME}` : NAME; }
 function top() { scrollTo(0, 0); const h = document.querySelector('main h1'); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } }
 const PRACTICE = ['weak', 'practice', 'chart', 'drill', 'quiz', 'guess', 'odds', 'ahead', 'could', 'flop', 'bluff', 'gear', 'ready', 'watch', 'cards'], MINE = ['results', 'game', 'progress', 'notes', 'tonight', 'plan', 'goal', 'badnight'];
-const isAdmin = () => !!(user && user.owner), LOGOUT = '<button type="button" id="navout">Log out</button>', ADMIN_PAGES = ['admin', 'owner', 'review', 'about', 'reset'];
+const isAdmin = () => !!(user && user.owner), LOGOUT = '<button type="button" id="navout">Log out</button>', ADMIN_PAGES = ['admin', 'owner', 'review', 'about', 'privacy', 'reset'];
 function nav() {
   const h = location.hash.slice(1) || 'home', on = (...k) => k.some(x => h === x || h.startsWith(x + '-')) ? 'aria-current="page"' : '';
   // The admin account gets the admin tools only. Members get the learning menu.
@@ -269,7 +269,7 @@ function account(kind, tok) {
     ${kind === 'signup' ? '<label>First name<input id="an" autocomplete="given-name" maxlength="60" required></label>' : ''}
     ${kind !== 'reset' ? '<label>Email<input id="ae" type="email" autocomplete="email" maxlength="200" required></label>' : ''}
     ${kind !== 'forgot' ? `<label>${kind === 'signin' ? 'Password' : 'Password (at least 8 characters)'}<input id="ap" type="password" autocomplete="${kind === 'signin' ? 'current' : 'new'}-password" ${kind === 'signin' ? '' : 'minlength="8"'} maxlength="200" required></label>` : ''}
-    <p class="err" role="alert"></p><button class="btn go">${f[2]}</button></form><p style="margin-top:18px">${kind === 'signin' ? '<a href="#signup">Create an account</a>, or <a href="#forgot">reset your password</a>' : '<a href="#signin">Back to log in</a>'}</p>`
+    <p class="err" role="alert"></p><button class="btn go">${f[2]}</button></form>${kind === 'signup' ? '<p style="margin-top:18px">See what we keep about you in our <a href="#privacy">privacy policy</a>.</p>' : ''}<p style="margin-top:18px">${kind === 'signin' ? '<a href="#signup">Create an account</a>, or <a href="#forgot">reset your password</a>' : '<a href="#signin">Back to log in</a>'}</p>`
     : '<p class="big">Accounts turn on when the site runs on its own server. In this preview you don’t need one: every class is open, and your progress is kept in this browser.</p><div class="nav"><a class="btn go" href="#classes">Go to the classes</a></div>'}</section>`, f[0]);
 }
 async function submit(e) {

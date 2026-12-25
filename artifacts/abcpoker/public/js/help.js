@@ -125,6 +125,7 @@ function reportLinks() {
   const page = location.hash.slice(1).split('-')[0];
   let sel = '.say-why, .c-tap, #help-answer, #fr';
   if (page === 'test' || page === 'story') sel += ', .a';
+  if (page === 'privacy') sel += ', #privacy-contact';
   $('app').querySelectorAll(sel).forEach(el => {
     if (el.querySelector(':scope > .rep, :scope > .repbox') || el.querySelector(':scope > p.soft:only-child')) return;
     if (el.matches('.a') && page === 'story' && !el.querySelector('.yes, .no')) return;
