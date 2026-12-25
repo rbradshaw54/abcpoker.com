@@ -6,13 +6,13 @@ id = "hnhQ032d5aH2doHQroaIH"
 uri = "file://documents/abcPoker_Master_Requirements_List.pdf"
 type = "pdf"
 title = "abcPoker Master Requirements List"
-description = "Updated with the session and results tracker and WSOP news."
+description = "Updated December 25, 2026 with the new classes, quizzes and learning page."
 logical_id = "bbc4f26b-96f4-44c0-902a-bf3164cb3806"
-content_hash = "sha256:ed362d700d1ced477dcd95c9fc64f1346b79dde7a7e76b3f2e3a4dfc774bc047"
-size = 145126
-mtime_ms = 1798065280031
-storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:a68bae2b-b87b-4904-b9e9-29c95af5b919/bbc4f26b-96f4-44c0-902a-bf3164cb3806/4f63674a-2e1e-4266-b2ef-1accd6db595e"
-storage_version_token = "1798065281042565"
+content_hash = "sha256:c14f3d9bf1ca57e68e407f415e527a2664d28f3c5f88c23c0495e9182b749f4b"
+size = 150374
+mtime_ms = 1798185830349
+storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:a68bae2b-b87b-4904-b9e9-29c95af5b919/bbc4f26b-96f4-44c0-902a-bf3164cb3806/181d0c40-2fc9-42e8-a69c-2ef171e3754a"
+storage_version_token = "1798185838343055"
 content_type = "application/pdf"
 
 [[outputs]]
