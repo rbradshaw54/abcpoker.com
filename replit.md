@@ -33,7 +33,7 @@ A plain-English No Limit Hold'em learning site with member accounts and an owner
 
 ## Product
 
-Level test, classes, practice games, poker terms, hand stories, private notebook. Quick help (#help), tap-a-word meanings, problem reports.  Weak-spot review (#weak). Results tracker (#results, private per member). WSOP news (#wsop): built-in items in public/js/content-news.js, written in our own words with source links; update NEWS_CHECKED when refreshing. Where to learn more (#learn, in results.js): only channels with no poker-room sponsor on the channel itself. Randy approved keeping linked wsop.com sources. Admin: content, users (roles, plans, password reset, disable/ban), activity log, analytics. Plans are labels only; no payments yet.
+Level test, classes, practice games, poker terms, hand stories, private notebook. Quick help (#help), tap-a-word meanings, problem reports.  Weak-spot review (#weak). Results tracker (#results, private per member). WSOP news (#wsop): built-in items in public/js/content-news.js, written in our own words with source links; update NEWS_CHECKED when refreshing. Where to learn more (#learn, in results.js): Randy chose only SplitSuit (no online-poker tie found); don’t add teachers with such ties. Randy approved keeping linked wsop.com sources. Admin: content, users (roles, plans, password reset, disable/ban), activity log, analytics. Plans are labels only; no payments yet.
 
 ## User preferences
 

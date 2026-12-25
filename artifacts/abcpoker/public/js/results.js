@@ -86,12 +86,10 @@ App.forget = () => { list = null; edit = null; if (forget) forget(); };
 // ---------- where to learn more. Check a channel before adding it: no poker-room or casino sponsors on the channel. ----------
 const CHANNELS = [
   ['SplitSuit', 'James Sweeney', 'Hands after the flop: when to bluff, when you have a hand worth betting, and how the pot grows.', 'https://www.youtube.com/@splitsuit'],
-  ['BlackRain79', 'Nathan Williams', 'Basics for beginners and small-stakes players: which hands to play, betting, bluffing and folding. Much of it is about online games.', 'https://www.youtube.com/@BlackRain79Poker'],
-  ['PokerCoaching', 'Jonathan Little', 'Lessons for both cash games and tournaments. Some go well past beginner.', 'https://www.youtube.com/@PokerCoaching'],
 ];
 pages.learn = () => {
-  render(felt('<h1>Where to learn more</h1><p class="big">Free video channels, if you like to watch someone play a hand through.</p>') +
-    `<section class="in pad">${CHANNELS.map(([name, who, what, link]) => `<div class="a"><h3>${name}</h3><p class="soft">${who}</p><p>${what}</p><p><a href="${link}" target="_blank" rel="noopener noreferrer nofollow">Watch on YouTube</a></p></div>`).join('')}<p class="soft" style="margin-top:20px">These aren’t part of abcPoker and we don’t control what they show. They sell their own courses, some teachers also work with online poker sites, and videos can carry ads. You don’t need to buy or sign up for anything. If gambling stops being fun, free and private help is available: 1-800-MY-RESET or 1-800-GAMBLER.</p></section>`, 'Where to learn more');
+  render(felt('<h1>Where to learn more</h1><p class="big">A free video channel, if you like to watch someone play a hand through.</p>') +
+    `<section class="in pad">${CHANNELS.map(([name, who, what, link]) => `<div class="a"><h3>${name}</h3><p class="soft">${who}</p><p>${what}</p><p><a href="${link}" target="_blank" rel="noopener noreferrer nofollow">Watch on YouTube</a></p></div>`).join('')}<p class="soft" style="margin-top:20px">This channel isn’t part of abcPoker and we don’t control what it shows. The teacher sells his own courses, and videos can carry ads. You don’t need to buy or sign up for anything. If gambling stops being fun, free and private help is available: 1-800-MY-RESET or 1-800-GAMBLER.</p></section>`, 'Where to learn more');
 };
 
 // ---------- WSOP news ----------
