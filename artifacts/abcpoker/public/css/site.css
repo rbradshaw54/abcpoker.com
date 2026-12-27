@@ -186,3 +186,4 @@ form.wide{max-width:680px}select{font:inherit;color:inherit;font-weight:400;widt
 /* results tracker */
 .graph{margin:20px 0 0;max-width:640px}.graph svg{width:100%;height:auto;display:block;margin-top:8px}.graph figcaption{font-size:15px;color:var(--soft)}
 .a h3 .ok{color:var(--good)}.a h3 .no{color:var(--bad)}
+.more{margin-top:8px}.more summary{color:var(--link);text-decoration:underline;cursor:pointer;padding:6px 0}.more p+p{margin-top:4px}.more b{display:inline-block;margin-top:8px}
