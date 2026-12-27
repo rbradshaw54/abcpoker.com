@@ -62,7 +62,7 @@ function nav() {
   const h = location.hash.slice(1) || 'home', on = (...k) => k.some(x => h === x || h.startsWith(x + '-')) ? 'aria-current="page"' : '';
   // The admin account gets the admin tools only. Members get the learning menu.
   if (isAdmin() || (user && user.mustChange)) return void ($('nav').innerHTML = LOGOUT);
-  $('nav').innerHTML = `<a href="#classes" ${on('classes', 'class')}>Classes</a><a href="#practice" ${on(...PRACTICE)}>Practice</a><a href="#stories" ${on('stories', 'story')}>Hand stories</a><a href="#terms" ${on('terms')}>Poker terms</a><a href="#game" ${on(...MINE)}>My game</a><a href="#help" ${on('help')}>Quick help</a><a href="#wsop" ${on('wsop')}>WSOP news</a>` +
+  $('nav').innerHTML = `<a href="#classes" ${on('classes', 'class')}>Classes</a><a href="#practice" ${on(...PRACTICE)}>Practice</a><a href="#stories" ${on('stories', 'story')}>Hand stories</a><a href="#terms" ${on('terms')}>Poker terms</a><a href="#game" ${on(...MINE)}>My game</a><a href="#help" ${on('help')}>Quick help</a><a href="#ask" ${on('ask')}>Ask a question</a><a href="#wsop" ${on('wsop')}>WSOP news</a>` +
     (user ? LOGOUT : server ? `<a href="#signin" ${on('signin', 'signup')}>Log in</a>` : '');
 }
 const SEATS = ['UTG', 'U1', 'U2', 'LJ', 'HJ', 'CO', 'BTN', 'SB', 'BB'], SEAT_LABEL = { UTG: '1st', SB: 'SB', BB: 'BB', BTN: '' };
@@ -303,7 +303,7 @@ function route() {
 }
 document.addEventListener('submit', submit);
 document.addEventListener('input', e => { if (e.target.id === 'tq') { tq = e.target.value; listTerms(); } });
-Object.assign(App, { genTalk, AREAS, AREA_CLASS, $, esc, card, cards, chip, ring, spot, optionList, shuffled, render, top, toast, api, go, nav, getX, setX, NAME, LEVELS, levelOf, phName, classCount: () => [Object.keys(P.passed).filter(k => CLASSES.some(c => c.id === k)).length, CLASSES.length] });
+Object.assign(App, { open, genTalk, AREAS, AREA_CLASS, $, esc, card, cards, chip, ring, spot, optionList, shuffled, render, top, toast, api, go, nav, getX, setX, NAME, LEVELS, levelOf, phName, classCount: () => [Object.keys(P.passed).filter(k => CLASSES.some(c => c.id === k)).length, CLASSES.length] });
 Object.defineProperties(App, { user: { get: () => user, set: u => { user = u; } }, server: { get: () => server }, P: { get: () => P } }); // live values, not copies
 $('app').addEventListener('click', async e => {
   const b = e.target.closest('button'); if (!b) return;
