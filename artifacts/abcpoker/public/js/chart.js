@@ -5,28 +5,38 @@
   const SIT = [['open', 'Everyone folded'], ['limp', 'Someone just called'], ['early', 'Raise, early seat'], ['late', 'Raise, late seat'], ['crowd', 'Raise and callers'], ['three', 'Raise and re-raise'], ['back', 'I got re-raised']];
   const L = s => s.split(' '), RK = Poker.R;
 
+  // How this chart was made (rebuilt December 2026 from calculation, not copied from any published chart):
+  // 1. Every starting hand was ranked by how often it wins against one and against four random hands.
+  // 2. A seat opens the hands it is more likely than not to be ahead with: with more players still to act, fewer hands.
+  //    The small blind is kept at the cutoff's list, because it acts first after the flop.
+  // 3. Small pairs and suited neighbors are added in late seats, since the ranking undervalues what they can win.
+  // Facing a raise, hands were compared with the hands the raiser would have.
+
   // Everyone folded to you: each line ADDS hands to the lines before it. "say" is the sentence members learn.
   const STEPS = [
-    { seats: ['UTG'], name: 'Any seat', say: '8-8 and up, A-K, A-Q, and A-J or A-10 suited', add: L('AA KK QQ JJ TT 99 88 AKs AKo AQs AQo AJs ATs') },
-    { seats: ['U1', 'U2'], name: 'Second seat on', say: '5-5 to 7-7, any A-J, and K-Q suited', add: L('77 66 55 AJo KQs') },
-    { seats: ['LJ'], name: 'Lojack on', say: 'Every other pair, and any K-Q', add: L('44 33 22 KQo') },
-    { seats: ['HJ'], name: 'Hijack on', say: 'A-10, K-J and Q-J', add: L('ATo KJs KJo QJs QJo') },
-    { seats: ['CO', 'SB'], name: 'Cutoff on', say: 'Any two cards 10 or higher, any suited ace, and suited neighbors down to 7-6', add: L('KTs KTo QTs QTo JTs JTo A9s A8s A7s A6s A5s A4s A3s A2s T9s 98s 87s 76s') },
-    { seats: ['BTN'], name: 'Button', say: 'Suited cards with one gap, like 9-7, down to 7-5', add: L('J9s T8s 97s 86s 75s') }];
+    { seats: ['UTG'], name: 'Any seat', say: '8-8 and up, A-K, A-Q, K-Q, and suited A-J, A-10, K-J, K-10 or Q-J', add: L('AA KK QQ JJ TT 99 88 AKs AKo AQs AQo KQs KQo AJs ATs KJs KTs QJs') },
+    { seats: ['U1', 'U2'], name: 'Second seat on', say: '7-7, any A-J, and suited A-9 or Q-10', add: L('77 AJo A9s QTs') },
+    { seats: ['LJ'], name: 'Lojack on', say: 'Any A-10 or K-J, and suited J-10 or A-8', add: L('ATo KJo JTs A8s') },
+    { seats: ['HJ'], name: 'Hijack on', say: '6-6 and 5-5, any Q-J or K-10, suited K-9, and suited A-5 to A-7', add: L('66 55 QJo KTo K9s A7s A6s A5s') },
+    { seats: ['CO', 'SB'], name: 'Cutoff on', say: 'Every pair, any two cards 10 or higher, every suited ace, any A-9, and suited K-8, Q-9, J-9, 10-9 or 9-8', add: L('44 33 22 QTo JTo A9o A4s A3s A2s K8s Q9s J9s T9s 98s') },
+    { seats: ['BTN'], name: 'Button', say: 'A-8, A-7, K-9, Q-9, suited K-4 to K-7, suited Q-8, J-8 or 10-8, and suited neighbors down to 6-5', add: L('A8o A7o K9o Q9o K7s K6s K5s K4s Q8s J8s T8s 87s 76s 65s') }];
   const OPEN = {}; let sum = [];
   STEPS.forEach(t => { sum = [...sum, ...t.add]; t.seats.forEach(k => OPEN[k] = new Set(sum)); });
 
   // Other situations: R = raise, C = call. Anything not listed is a fold.
-  const SMALL = '99 88 77 66 55 44 33 22', ACES = 'A9s A8s A7s A6s A5s A4s A3s A2s', NEAR = 'T9s 98s 87s 76s 65s', GAP = 'J9s T8s 97s 86s 75s';
+  const SMALL = '99 88 77 66 55 44 33 22', ACES = 'A9s A8s A7s A6s A5s A4s A3s A2s', NEAR = 'T9s 98s 87s 76s 65s';
   const rule = (r, c) => ({ R: new Set(L(r)), C: new Set(L(c)) });
-  const LIMP = { early: rule('AA KK QQ JJ TT AKs AKo AQs AQo AJs KQs', SMALL + ' ATs AJo'),
-    middle: rule('AA KK QQ JJ TT AKs AKo AQs AQo AJs AJo KQs', SMALL + ' ATs KQo KJs QJs JTs'),
-    late: rule('AA KK QQ JJ TT 99 AKs AKo AQs AQo AJs AJo ATs KQs KQo', `88 77 66 55 44 33 22 ${ACES} KJs KTs QJs QTs JTs ${NEAR} ${GAP}`) };
+  // Someone just called: raise what you would open from an earlier seat, call along with hands that can hit big.
+  const LIMP = { early: rule('AA KK QQ JJ TT 99 AKs AKo AQs AQo KQs KQo AJs', `88 77 66 55 44 33 22 ATs KJs KTs QJs`),
+    middle: rule('AA KK QQ JJ TT 99 88 AKs AKo AQs AQo AJs AJo KQs KQo ATs KJs', `77 66 55 44 33 22 KTs QJs QTs JTs A9s`),
+    late: rule('AA KK QQ JJ TT 99 88 77 AKs AKo AQs AQo AJs AJo ATs ATo KQs KQo KJs KJo KTs QJs', `66 55 44 33 22 ${ACES} QTs JTs K9s QJo KTo ${NEAR}`) };
+  // Someone raised. An early raise means strong hands, so continue with less. A late raise can be answered more often.
+  const E3 = 'AA KK QQ AKs AKo', L3 = 'AA KK QQ JJ TT AKs AKo AQs', PAIRS = '88 77 66 55 44 33 22';
   const RAISED = {
-    early: { seat: rule('AA KK QQ AKs AKo', 'JJ TT ' + SMALL + ' AQs AJs'), SB: rule('AA KK QQ AKs AKo', 'JJ TT 99 88 77 AQs'), BB: rule('AA KK QQ AKs AKo', `JJ TT ${SMALL} AQs AQo AJs ATs KQs KJs QJs JTs T9s 98s`) },
-    late: { seat: rule('AA KK QQ JJ AKs AKo AQs', `TT ${SMALL} AQo AJs AJo ATs ATo KQs KQo KJs QJs JTs`), SB: rule('AA KK QQ JJ AKs AKo AQs', 'TT 99 88 77 AQo AJs KQs'), BB: rule('AA KK QQ JJ TT AKs AKo AQs', `${SMALL} AQo AJs AJo ATs ATo ${ACES} KQs KQo KJs KJo KTs QJs QTs JTs ${NEAR}`) },
-    crowd: { seat: rule('AA KK QQ AKs AKo', 'JJ TT ' + SMALL + ' AQs AJs KQs'), late: rule('AA KK QQ AKs AKo', `JJ TT ${SMALL} AQs AJs ATs KQs KJs QJs JTs T9s 98s 87s`), SB: rule('AA KK QQ AKs AKo', 'JJ TT ' + SMALL + ' AQs'), BB: rule('AA KK QQ AKs AKo', `JJ TT ${SMALL} AQs AJs ATs KQs KJs QJs JTs T9s 98s 87s`) } };
-  const THREE = rule('AA KK', 'QQ AKs AKo'), BACK = rule('AA KK', 'QQ JJ AKs AKo');
+    early: { seat: rule(E3, `JJ TT 99 ${PAIRS} AQs AQo AJs ATs KQs`), SB: rule(E3, 'JJ TT 99 AQs AQo'), BB: rule(E3, `JJ TT 99 ${PAIRS} AQs AQo AJs ATs KQs KJs KTs QJs JTs T9s 98s`) },
+    late: { seat: rule(L3, `99 ${PAIRS} AQo AJs AJo ATs ATo A9s KQs KQo KJs KJo KTs`), SB: rule(L3, '99 88 77 66 AJs AJo ATs ATo KQs'), BB: rule(L3, `99 ${PAIRS} AQo AJs AJo ATo ${ACES} ATs KQs KQo KJs KJo KTs QJs QJo QTs JTs ${NEAR}`) },
+    crowd: { seat: rule(E3, `JJ TT 99 ${PAIRS} AQs AJs KQs`), late: rule(E3, `JJ TT 99 ${PAIRS} AQs AJs ATs KQs KJs QJs JTs T9s 98s 87s`), SB: rule(E3, `JJ TT 99 ${PAIRS} AQs`), BB: rule(E3, `JJ TT 99 ${PAIRS} AQs AJs ATs KQs KJs QJs JTs T9s 98s 87s`) } };
+  const THREE = rule('AA KK', 'QQ AKs'), BACK = rule('AA KK', 'QQ JJ AKs AKo');
 
   const tier = k => ({ early: 'early', middle: 'middle', late: 'late', blind: 'late' })[SEAT.find(s => s[0] === k)[2]];
   // Can this happen in this seat?

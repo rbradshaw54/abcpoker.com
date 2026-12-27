@@ -43,6 +43,7 @@ Level test, classes, practice games, poker terms, hand stories, private notebook
 - Say "Admin", not "Owner", in anything people read. Code names and the OWNER_CODE secret stay as they are.
 - The admin account sees only admin tools; members see the learning menu. Menu says Log in / Log out.
 - No play-against-the-computer mode, real-money play, or betting links.
+- The starting-hand chart (public/js/chart.js) was rebuilt from calculation; its method is in the file comments. Don’t replace it with a published chart.
 
 ## Gotchas
 
