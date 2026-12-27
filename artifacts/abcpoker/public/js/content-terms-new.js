@@ -89,7 +89,10 @@ TERMS.push(
 ["Walk", "When everyone folds and the big blind wins without playing", "I got a walk.", "", "x", ""],
 ["Broadway cards", "Ten, jack, queen, king and ace", "I had two Broadway cards.", "broadway", "c", ""],
 ["Rags", "Small cards that don’t go together", "The flop was all rags.", "rag", "c", ""],
-["Limit hold’em", "The same cards and rules, but the bets are a fixed size", "I grew up playing limit hold’em.", "fixed limit", "x", ""]
+["Limit hold’em", "The same cards and rules, but the bets are a fixed size", "I grew up playing limit hold’em.", "fixed limit", "x", ""],
+["Lojack", "The seat three to the right of the button", "I raised from the lojack.", "lo-jack|lo jack|lj", "p", ""],
+["Early position", "The first few seats to act before the flop, where you need stronger hands", "I fold that hand in early position.", "ep", "p", ""],
+["Late position", "The cutoff and the button, which act near the end and can play more hands", "I open wider in late position.", "lp", "p", ""]
 );
 TERMS.find(t => t[0] === 'Nit')[3] += '|rock';
 { const link = { 'Crying call': 'limp', 'Heads-up': 'lasthand', 'Squeeze': 'bigfold', 'Dominated': 'limp', 'Cover': 'lasthand' }; for (const [k, v] of Object.entries(link)) { const t = TERMS.find(t => t[0] === k); if (t && !t[5]) t[5] = v; } }
