@@ -91,7 +91,7 @@ const TERMS = [
 ['Suited', 'Two cards of the same suit', 'I had king-queen suited.', 'sooted', 'c', ''],
 ['Tank', 'To take a very long time to decide', 'He tanked for three minutes.', 'tanks|tanked|in the tank|tanking', 'x', 'bubble'],
 ['Tell', 'A habit that gives away a player’s hand', 'His shaky hands are a tell.', 'tells', 'x', ''],
-['Three-bet', 'A re-raise, meaning the second raise before the flop', 'I three-bet to forty-five.', '3-bet|3bet|3-bets|three-bets|three bet|3 bet|four-bet|4-bet|4bet', 'b', 'cooler'],
+['Three-bet', 'A re-raise, meaning the second raise before the flop', 'I three-bet to forty-five.', '3-bet|3bet|3-bets|three-bets|three bet|3 bet', 'b', 'cooler'],
 ['Tight', 'Playing few hands, and mostly strong ones', 'She’s tight, so watch out when she raises.', '', 'p', ''],
 ['Tilt', 'Playing badly because you’re upset', 'He went on tilt after that hand.', 'on tilt|tilted|tilting|steaming', 'x', ''],
 ['Top pair', 'Pairing the highest card on the board', 'I had top pair, top kicker.', 'top pair top kicker|tptk', 'c', 'gutter'],
