@@ -66,7 +66,7 @@ TERMS.push(
 ["The Brunson", "Ten-two. It won the last hand of the 1976 and 1977 world championships", "He played the Brunson for fun.", "", "c", ""],
 ["Combo", "One exact way to hold a hand. There are six ways to have aces", "There are only three combos of sets.", "combos", "m", ""],
 ["Limp-raise", "To just call, then re-raise when someone raises", "She limp-raised, so I folded.", "limp-reraise", "b", ""],
-["Push or fold", "Going all in or folding, with nothing in between", "I’m down to push or fold.", "push-fold", "t", ""],
+["Push or fold", "Going all in or folding, with nothing in between", "I’m down to push or fold.", "push-fold|push/fold|shove or fold|shove/fold|shove-or-fold", "t", ""],
 ["Table break", "When a table closes and its players move to other seats", "Our table broke, so I had to start over.", "table broke", "t", ""],
 ["Cover", "To have more chips than someone else", "He covers me by a little.", "covered", "m", ""],
 ["Timing tell", "A hint from how fast or slow someone acts", "That instant call was a timing tell.", "", "x", ""],
@@ -92,7 +92,9 @@ TERMS.push(
 ["Limit hold’em", "The same cards and rules, but the bets are a fixed size", "I grew up playing limit hold’em.", "fixed limit", "x", ""],
 ["Lojack", "The seat three to the right of the button", "I raised from the lojack.", "lo-jack|lo jack|lj", "p", ""],
 ["Early position", "The first few seats to act before the flop, where you need stronger hands", "I fold that hand in early position.", "ep", "p", ""],
-["Late position", "The cutoff and the button, which act near the end and can play more hands", "I open wider in late position.", "lp", "p", ""]
+["Late position", "The cutoff and the button, which act near the end and can play more hands", "I open wider in late position.", "lp", "p", ""],
+["SPR", "Stack-to-pot ratio: the chips left to bet compared with the pot on the flop", "The SPR was so low I couldn’t fold.", "stack-to-pot|stack to pot|stack-to-pot ratio", "m", ""],
+["Ladder", "To move up to a bigger prize by outlasting other players", "I folded and laddered two spots.", "laddering|laddered|ladder up", "t", ""]
 );
 TERMS.find(t => t[0] === 'Nit')[3] += '|rock';
 { const link = { 'Crying call': 'limp', 'Heads-up': 'lasthand', 'Squeeze': 'bigfold', 'Dominated': 'limp', 'Cover': 'lasthand' }; for (const [k, v] of Object.entries(link)) { const t = TERMS.find(t => t[0] === k); if (t && !t[5]) t[5] = v; } }
