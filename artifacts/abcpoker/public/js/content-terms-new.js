@@ -96,7 +96,8 @@ TERMS.push(
 ["SPR", "Stack-to-pot ratio: the chips left to bet compared with the pot on the flop", "The SPR was so low I couldn’t fold.", "stack-to-pot|stack to pot|stack-to-pot ratio", "m", ""],
 ["Ladder", "To move up to a bigger prize by outlasting other players", "I folded and laddered two spots.", "laddering|laddered|ladder up", "t", ""],
 ["Four-bet", "The raise that comes after a three-bet, the third raise before the flop", "He four-bet me and I folded jacks.", "4-bet|4bet|4-bets|four bet|4 bet", "b", ""],
-["4-bet light", "To four-bet with a weaker hand than usual, hoping the other player folds", "That kid will four-bet light.", "light 4-bet|light four-bet|four-bet light|4-betting light", "b", ""]
+["4-bet light", "To four-bet with a weaker hand than usual, hoping the other player folds", "That kid will four-bet light.", "light 4-bet|light four-bet|four-bet light|4-betting light", "b", ""],
+["Markup", "An extra charge a player adds when selling a share of his tournament entry", "At 1.2 markup, 10% of a $1,000 entry costs $120.", "mark-up", "m", ""]
 );
 TERMS.find(t => t[0] === 'Nit')[3] += '|rock';
 { const link = { 'Crying call': 'limp', 'Heads-up': 'lasthand', 'Squeeze': 'bigfold', 'Dominated': 'limp', 'Cover': 'lasthand' }; for (const [k, v] of Object.entries(link)) { const t = TERMS.find(t => t[0] === k); if (t && !t[5]) t[5] = v; } }
