@@ -37,6 +37,8 @@ Level test, classes, practice games, poker terms, hand stories, private notebook
 
 ## User preferences
 
+- Since January 1, 2027 (overrides the next bullet until Randy says he is through his new documents): do not change the website. Record useful ideas from his documents in the master requirements list (`documents/`, HTML and PDF) only, marked "Not built".
+
 - When Randy uploads documents or screenshots, use what is accurate and useful to improve the site without asking first; write it fresh, check the facts, then tell him what was used and what to archive or delete.
 
 - Don't redesign or rewrite poker content. Build roadmap items or ideas only when asked for by name.
