@@ -102,7 +102,9 @@ TERMS.push(
 ["Set mining", "Calling with a small pair mainly to try to flop three of a kind. It needs plenty of chips behind and a fairly cheap price", "I was set mining with fours.", "set-mining|set mine|set-mine", "b", ""],
 ["Live cards", "Cards that don’t match the other player’s ranks, so pairing one of them can still win", "I was behind, but both my cards were live.", "live card", "c", ""],
 ["Rule of 2 and 4", "A quick estimate. Outs times 2 is your percent chance on the next card. Times 4 is for two cards, when no more betting can happen", "Nine outs is about 18% on the next card.", "rule of 4 and 2|rule of two and four|rule of 2|rule of 4", "m", ""],
-["Uncapped", "When someone’s play still allows him to have the very biggest hands", "He raised twice, so he’s uncapped.", "uncapped range", "x", ""]
+["Uncapped", "When someone’s play still allows him to have the very biggest hands", "He raised twice, so he’s uncapped.", "uncapped range", "x", ""],
+["Stack off", "To end up putting all your chips in with a hand", "I don’t want to stack off with one pair.", "stacked off|stacking off|stacks off", "b", ""],
+["Missed draw", "A hand that was waiting for a straight or a flush and didn’t get it", "He bet the river with a missed draw.", "missed draws|busted draw|busted draws|busted flush", "c", ""]
 );
 TERMS.find(t => t[0] === 'Nit')[3] += '|rock';
 { const link = { 'Crying call': 'limp', 'Heads-up': 'lasthand', 'Squeeze': 'bigfold', 'Dominated': 'limp', 'Cover': 'lasthand' }; for (const [k, v] of Object.entries(link)) { const t = TERMS.find(t => t[0] === k); if (t && !t[5]) t[5] = v; } }
