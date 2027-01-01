@@ -77,7 +77,7 @@ const TERMS = [
 ['Satellite', 'A small tournament where you win a seat in a bigger one', 'I won my seat in a satellite.', 'satellites', 't', ''],
 ['Scare card', 'A card that makes strong hands possible for someone else', 'The ace was a scare card.', '', 'c', ''],
 ['Semi-bluff', 'Betting a draw that can win by a fold or by hitting', 'I semi-bluffed my flush draw.', 'semi bluff|semi-bluffed', 'b', 'suckout'],
-['Set', 'Three of a kind made with a pair in your hand', 'I flopped a set of fours.', 'a set|sets|set-mining|set mining', 'c', 'cooler'],
+['Set', 'Three of a kind made with a pair in your hand', 'I flopped a set of fours.', 'a set|sets', 'c', 'cooler'],
 ['Short stack', 'A player with few chips compared with the blinds', 'I was short all day.', 'short-stacked|short stacked|short all day', 't', ''],
 ['Showdown', 'When the last players turn over their cards', 'We checked it to showdown.', '', 'x', ''],
 ['Slow play', 'To act weak with a very strong hand', 'I slow-played my aces and got punished.', 'slow-play|slow-played|slowplay|trap|trapped|trapping', 'b', ''],
