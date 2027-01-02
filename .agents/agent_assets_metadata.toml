@@ -6,13 +6,13 @@ id = "hnhQ032d5aH2doHQroaIH"
 uri = "file://documents/abcPoker_Master_Requirements_List.pdf"
 type = "pdf"
 title = "abcPoker Master Requirements List"
-description = "Updated December 25, 2026: privacy policy written."
+description = "Updated January 1, 2027"
 logical_id = "bbc4f26b-96f4-44c0-902a-bf3164cb3806"
-content_hash = "sha256:c9921ea9dc407052f51b1311ff2a464efdf9aec948782dd6ea173bece5e72a27"
-size = 150775
-mtime_ms = 1798186135641
-storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:a68bae2b-b87b-4904-b9e9-29c95af5b919/bbc4f26b-96f4-44c0-902a-bf3164cb3806/6b2b0023-e53e-44fc-9fde-250f9f54c96c"
-storage_version_token = "1798186140042835"
+content_hash = "sha256:5579fac685ea042dfd343c3d7aaa49052aa86e195fecc9125cae304889f0920a"
+size = 175599
+mtime_ms = 1798848587811
+storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:a68bae2b-b87b-4904-b9e9-29c95af5b919/bbc4f26b-96f4-44c0-902a-bf3164cb3806/0ef72587-3f27-405d-8c8c-c9e87fb63798"
+storage_version_token = "1798848598630598"
 content_type = "application/pdf"
 
 [[outputs]]
